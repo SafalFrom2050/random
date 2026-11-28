@@ -1,37 +1,32 @@
-# App Idea of the Day: Caption Keeper
-Date: 2026-11-28 (Japan)
+# App Idea of the Day: Screen Seat
+Date: 2026-11-29 (Japan)
 
 ## Concept
-A private photo-caption collection tool that helps a family album organizer ask relatives who, where, and when a picture shows.
+A small decision page that helps a film club choose a movie its members have not already seen, within the time available.
 
 ## Target users
-People assembling a small family photo book from scanned prints with incomplete labels.
+Private film clubs and friend groups of four to twelve people planning a regular movie night.
 
 ## Problem
-A relative may recognize a person in a photograph but never send the answer back in a form the organizer can connect to the right image. Long message threads mix confident identifications with guesses.
+A group chat produces many suggestions but buries practical constraints: someone has already watched a title, another cannot stay for a long film, and nobody knows which proposal actually has broad interest.
 
 ## Core workflow
-1. The organizer uploads a small set of scans and gives each photo a short code.
-2. A relative opens a private invitation link, views one photo at a time, and adds what they remember.
-3. The organizer reviews answers, asks about disagreements, and approves a caption.
-4. Export the approved captions with photo codes for use in a photo-book editor.
+1. A host creates a session with a maximum runtime and a response deadline.
+2. Members add a few titles with manually entered runtimes.
+3. Each member marks interest and whether they have already seen each title.
+4. The host reviews eligible candidates and confirms the choice.
 
 ## MVP features
-- Small private collections and revocable invitation links.
-- Mobile response form with “not sure” and “skip” choices.
-- Review queue that preserves separate answers.
-- CSV export of approved captions and unresolved photo codes.
+- Private session link with a short candidate list.
+- Interest, already-seen, and no-preference responses.
+- Runtime filtering and a transparent results table.
+- Host confirmation and a read-only final-choice view.
 
 ## Build approach
-Build a mobile web app with organizer sign-in, a relational database, and private image storage. Invitation tokens grant access only to their collection. Start with still images and text responses; keep book layout and printing outside the MVP.
+Build a mobile web app with a relational database for sessions, candidates, and member responses. Give each invited member a private response token. Use manual title entry without a streaming catalog integration in the first release.
 
 ## Validation plan
-Recruit five album organizers and two relatives per organizer. Ask them to identify ten previously unlabeled photographs, comparing the effort with their normal messaging workflow.
+Test with six existing film groups across two movie nights each. Compare active discussion time and whether members consider the final choice acceptable with their usual group-chat method.
 
 ## Biggest risk
-Different relatives may confidently remember different things, and the tool could make a guess look definitive. Preserve answer provenance and uncertainty, and require organizer review before a caption becomes approved.
-
-## Review and pilot decision
-Keep submitted answers separate from the approved caption. Record approximate dates as ranges or text such as “early 1980s,” without converting them to an invented exact date. If new answers disagree with an approved caption, flag it for review rather than overwriting it. Strip image location metadata before sharing, let organizers revoke invitations, and provide collection deletion.
-
-Time the organizer's work from sending the first request to producing ten caption records, excluding relatives' waiting time but including matching and reviewing replies. Continue if at least four of five organizers reduce that work by 25% and both relatives in each successful group can submit an answer without assistance. Audit every exported caption against its approval state; any unapproved answer appearing as confirmed blocks expansion until corrected. Count skipped and unresolved photographs separately from successful identifications.
+Ranking can make a social choice feel more rigid without ending the discussion. Keep the host in control and show the raw responses so the group can understand tradeoffs.
