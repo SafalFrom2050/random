@@ -30,3 +30,8 @@ Test with six existing film groups across two movie nights each. Compare active 
 
 ## Biggest risk
 Ranking can make a social choice feel more rigid without ending the discussion. Keep the host in control and show the raw responses so the group can understand tradeoffs.
+
+## Selection rules and pilot decision
+Count interest once per member and title. Keep “not responded” distinct from “no preference.” Filter out titles longer than the session limit, flag missing runtimes, and show already-seen counts alongside interest rather than treating them as automatic vetoes. Break tied interest scores by fewer already-seen responses, then leave any remaining tie to the host. Lock responses when the host confirms; reopening the decision visibly clears the confirmation.
+
+Time active discussion from the first suggestion until confirmation, excluding overnight waiting. Continue if at least four of six groups reduce that time by 25% and at least 80% of responding members rate the outcome acceptable. Ask nonresponders why they skipped the page and report their numbers separately. The host checks viewing availability before confirming; the app does not claim a title is available on any service.
