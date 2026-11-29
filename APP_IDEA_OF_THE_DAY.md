@@ -30,3 +30,8 @@ Recruit six home artists for two print sessions each. Observe their usual proces
 
 ## Biggest risk
 A saved recipe may fail when ink, paper, source files, or driver behavior changes. Show the full recorded context and let users mark a reference as needing a fresh test rather than presenting it as a guaranteed match.
+
+## Comparison rules and pilot decision
+Keep “not recorded” distinct from a confirmed setting. Store screenshots as supporting evidence rather than silently extracting settings from them. Link each test to the exact source-file label supplied by the artist, and show changes in paper or printer prominently. Photos of finished prints are visual notes, not calibrated color measurements; judge repeatability from the physical samples under the same viewing light.
+
+Time each artist from deciding to repeat a previous print until the correct recorded settings are ready to use. Continue if at least four of six retrieve the reference in under one minute, reduce setting-recovery time by 30% relative to baseline, and consider the physical repeat acceptable for their intended use. Record test-card entry time separately and simplify the form if its median exceeds two minutes. Treat missing source labels or incomplete color-handling notes as failed retrievals rather than dropping them from the results.
