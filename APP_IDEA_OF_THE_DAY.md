@@ -36,3 +36,6 @@ Treat each physical copy as a separate listing, even when titles match. Assign a
 
 ## Handover handling
 Publishing locks the current assignments and generates the printable list. If a giver withdraws a copy, mark its assignment cancelled and flag the recipient for host review without silently substituting another title. A missed pickup returns the copy to its giver unless they explicitly release it to an open giveaway table. Keep the first version to gifts at one meeting; loans, shipping, payments, and ongoing catalogs remain outside the MVP.
+
+## Pilot decision
+Measure host planning time from collecting listings to publishing the handover list, excluding overnight waiting. Track duplicate expectations, withdrawals, and completed pickups separately. Advance if at least three of four hosts reduce active planning time by 25%, no copy has two published recipients, and at least 80% of responding members consider the assignment process understandable and fair. Record members who receive nothing rather than treating them as successful exchanges. Use member nicknames, revoke edit links when the event closes, and delete preferences 30 days later while retaining aggregate pilot counts.
