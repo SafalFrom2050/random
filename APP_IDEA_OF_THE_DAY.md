@@ -33,3 +33,6 @@ A mathematically tidy allocation may feel unfair to participants. Make the assig
 
 ## Matching rules
 Treat each physical copy as a separate listing, even when titles match. Assign at most one requested copy per member in the first round and never assign a member their own book. Process first choices before lower preferences; resolve competing claims through a recorded random draw. Run later rounds only after everyone with an eligible request has had a first-round chance. Show unassigned members and copies explicitly, and let the host preview changes before publication.
+
+## Handover handling
+Publishing locks the current assignments and generates the printable list. If a giver withdraws a copy, mark its assignment cancelled and flag the recipient for host review without silently substituting another title. A missed pickup returns the copy to its giver unless they explicitly release it to an open giveaway table. Keep the first version to gifts at one meeting; loans, shipping, payments, and ongoing catalogs remain outside the MVP.
