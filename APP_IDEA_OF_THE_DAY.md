@@ -30,3 +30,6 @@ Pilot with four clubs over one exchange each. Compare planning effort and duplic
 
 ## Biggest risk
 A mathematically tidy allocation may feel unfair to participants. Make the assignment method visible and let the host resolve disagreements before publishing.
+
+## Matching rules
+Treat each physical copy as a separate listing, even when titles match. Assign at most one requested copy per member in the first round and never assign a member their own book. Process first choices before lower preferences; resolve competing claims through a recorded random draw. Run later rounds only after everyone with an eligible request has had a first-round chance. Show unassigned members and copies explicitly, and let the host preview changes before publication.
