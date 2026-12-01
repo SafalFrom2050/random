@@ -1,41 +1,32 @@
-# App Idea of the Day: Shelf Shuffle
-Date: 2026-12-01 (Japan)
+# App Idea of the Day: Room Reset
+Date: 2026-12-02 (Japan)
 
 ## Concept
-A private exchange planner that helps a book club arrange a one-evening swap of books members are ready to give away.
+A visual checklist that helps community-room users put furniture and supplies back where they belong after an event.
 
 ## Target users
-Small adult book clubs holding occasional in-person book swaps.
+Volunteer-run community centers and clubs sharing multipurpose rooms.
 
 ## Problem
-A chat fills with book photos, but members cannot easily see who wants which copy. Several people may expect the same book while others bring copies nobody requested.
+“Leave the room as you found it” is difficult when the next organizer was not there for setup. Chairs end up in the wrong stack, tables block storage, and volunteers spend the next morning reconstructing the layout.
 
 ## Core workflow
-1. A host creates an exchange and invites members.
-2. Members list a few physical books and mark copies they would like.
-3. The host reviews suggested assignments and publishes a handover list.
-4. At the meeting, members confirm exchanges or release books that were not collected.
+1. A room steward creates a reset guide with reference photos and a few checklist steps.
+2. The event organizer opens the guide from the room's QR sign.
+3. During pack-down, the organizer checks each step and flags anything they cannot restore.
+4. The steward reviews unresolved items before the next booking.
 
 ## MVP features
-- Private event page and copy-specific book cards.
-- Ranked interest lists.
-- Suggested assignments with host review.
-- Printable handover list and collection status.
+- Room-specific reference photos and ordered reset steps.
+- Account-free session checklist.
+- Exception notes for missing or damaged items.
+- Steward review queue and printable guide.
 
 ## Build approach
-Build a mobile web app with a relational database for events, members, copies, preferences, and assignments. Start with manual book entry and host sign-in. Give members private edit links scoped to one event.
+Build a mobile web app with steward sign-in, private image storage, and a relational database for guide versions and reset sessions. Snapshot the current guide into each session so later edits do not change an organizer's checklist halfway through.
 
 ## Validation plan
-Pilot with four clubs over one exchange each. Compare planning effort and duplicate claims with their usual chat-based process.
+Pilot with two rooms across ten events each. Compare time spent correcting room layouts before the next booking with the rooms' existing signs and instructions.
 
 ## Biggest risk
-A mathematically tidy allocation may feel unfair to participants. Make the assignment method visible and let the host resolve disagreements before publishing.
-
-## Matching rules
-Treat each physical copy as a separate listing, even when titles match. Assign at most one requested copy per member in the first round and never assign a member their own book. Process first choices before lower preferences; resolve competing claims through a recorded random draw. Run later rounds only after everyone with an eligible request has had a first-round chance. Show unassigned members and copies explicitly, and let the host preview changes before publication.
-
-## Handover handling
-Publishing locks the current assignments and generates the printable list. If a giver withdraws a copy, mark its assignment cancelled and flag the recipient for host review without silently substituting another title. A missed pickup returns the copy to its giver unless they explicitly release it to an open giveaway table. Keep the first version to gifts at one meeting; loans, shipping, payments, and ongoing catalogs remain outside the MVP.
-
-## Pilot decision
-Measure host planning time from collecting listings to publishing the handover list, excluding overnight waiting. Track duplicate expectations, withdrawals, and completed pickups separately. Advance if at least three of four hosts reduce active planning time by 25%, no copy has two published recipients, and at least 80% of responding members consider the assignment process understandable and fair. Record members who receive nothing rather than treating them as successful exchanges. Use member nicknames, revoke edit links when the event closes, and delete preferences 30 days later while retaining aggregate pilot counts.
+People may tick every box without inspecting the room. Keep steps concrete and visible, such as “six folded tables in the marked rack,” and treat completion as a user report that the steward can verify.
