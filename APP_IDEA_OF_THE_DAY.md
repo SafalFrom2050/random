@@ -1,37 +1,35 @@
-# App Idea of the Day: Room Reset
-Date: 2026-12-02 (Japan)
+# App Idea of the Day: Route Rehearsal
+Date: 2026-12-03 (Japan)
 
 ## Concept
-A visual checklist that helps community-room users put furniture and supplies back where they belong after an event.
+A timed walkthrough tool that helps volunteer event organizers check whether their setup plan fits the time available before doors open.
 
 ## Target users
-Volunteer-run community centers and clubs sharing multipurpose rooms.
+Small community-event teams setting up workshops, club exhibitions, or local talks in borrowed venues.
 
 ## Problem
-“Leave the room as you found it” is difficult when the next organizer was not there for setup. Chairs end up in the wrong stack, tables block storage, and volunteers spend the next morning reconstructing the layout.
+A run sheet lists tasks but often ignores the minutes needed to carry supplies between storage, reception, and the main room. Those gaps appear only on event day, when the team has little time to adjust.
 
 ## Core workflow
-1. A room steward creates a reset guide with reference photos and a few checklist steps.
-2. The event organizer opens the guide from the room's QR sign.
-3. During pack-down, the organizer checks each step and flags anything they cannot restore.
-4. The steward reviews unresolved items before the next booking.
+1. Create a setup plan with named stops, tasks, and estimated durations.
+2. Walk the plan at the venue, tapping arrival and completion for each stop.
+3. Compare estimated and observed task and travel times.
+4. Adjust the plan and export a concise setup sheet for volunteers.
 
 ## MVP features
-- Room-specific reference photos and ordered reset steps.
-- Account-free session checklist.
-- Exception notes for missing or damaged items.
-- Steward review queue and printable guide.
+- Ordered stops with plain-language location notes.
+- Separate task and travel timers.
+- Pause, skip, and interruption notes.
+- Estimated-versus-observed timeline and printable plan.
 
 ## Build approach
-Build a mobile web app with steward sign-in, private image storage, and a relational database for guide versions and reset sessions. Snapshot the current guide into each session so later edits do not change an organizer's checklist halfway through.
+Build an offline Flutter app with SQLite. Record timer intervals using a monotonic clock while running and persist completed intervals after every transition. Store one rehearsal per plan version, keeping estimates separate from observations. Use manual stop names; indoor maps, GPS tracking, and automatic route optimization are outside the MVP.
+
+## Timing rules
+Start travel when leaving one stop and stop it on arrival at the next. Track interruptions separately so an unexpected conversation does not silently become the normal travel estimate. Mark skipped tasks as unmeasured rather than zero minutes. Show a range based on recorded rehearsals when several exist, and let organizers choose their own contingency allowance.
 
 ## Validation plan
-Pilot with two rooms across ten events each. Compare time spent correcting room layouts before the next booking with the rooms' existing signs and instructions.
+Recruit five organizers with access to their venue before a real event. Compare their original setup estimates with one walkthrough, then record actual event-day completion times. Continue if at least four identify a concrete planning change before the event and the revised total estimate is closer to actual completion than the original. Record rehearsal effort separately; simplify the workflow if median plan entry takes over ten minutes.
 
 ## Biggest risk
-People may tick every box without inspecting the room. Keep steps concrete and visible, such as “six folded tables in the marked rack,” and treat completion as a user report that the steward can verify.
-
-## Exceptions and pilot decision
-Give every step three states: not checked, done, and could not complete. An exception remains visible even if the organizer finishes the rest of the checklist. Flagging damage sends it to the steward queue without marking the room unavailable automatically; the steward makes that decision. Use reference photos without people, avoid asking for organizer names, and let the venue close expired reset links after review.
-
-Have the steward inspect the same five essential reset points before each next booking, recording mismatches and correction minutes. Continue if both rooms reduce median correction time by 30% relative to baseline and at least 80% of event organizers finish the guide in under three minutes. Report unchecked sessions and falsely reported completions separately. If a room already needs almost no correction, assess whether organizers can reset it without asking staff for help rather than claiming a time saving.
+A quiet solo walkthrough may underestimate a crowded setup with multiple volunteers. Label observations with conditions such as solo, team, or venue partly occupied. Keep dependencies and parallel work in written notes for the pilot, and present the result as rehearsal evidence rather than an assured opening time.
