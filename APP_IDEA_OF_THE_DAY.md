@@ -30,3 +30,8 @@ Recruit eight adult learners and their willing teachers for three lesson cycles.
 
 ## Biggest risk
 Logging could replace focused practice with busywork. Limit the default weekly plan to three tasks and require no duration tracking, streaks, or lengthy daily reports.
+
+## Review rules and pilot decision
+Label each practice log as an attempt rather than proof of mastery. Keep “needs clarification” separate from “not attempted,” and carry questions forward without silently copying every unfinished task into the next week. For example, a task might read “bars 9–12, start at 60 BPM; listen for even eighth notes.” The student confirms its interpretation with the teacher rather than relying on an app-generated exercise.
+
+At each pilot lesson, ask the student to describe their tasks before showing the teacher's notes. Continue if at least six of eight learners accurately explain all active tasks in the final two cycles and their teachers rate the summary useful for choosing the next practice plan. Track task-entry time and skipped logs separately; simplify if median weekly entry exceeds three minutes. Treat the small pilot as a test of clarity and adoption, without claiming it proves improved musical ability.
