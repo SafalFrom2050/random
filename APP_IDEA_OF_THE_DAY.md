@@ -1,37 +1,32 @@
-# App Idea of the Day: Lesson Loop
-Date: 2026-12-05 (Japan)
+# App Idea of the Day: Rally Roster
+Date: 2026-12-06 (Japan)
 
 ## Concept
-A small practice notebook that turns a music lesson's feedback into a few specific exercises for the week.
+A session organizer that suggests the next doubles lineup for a casual badminton group, giving waiting players a turn and reducing repeated partnerships.
 
 ## Target users
-Adult beginners taking weekly instrument lessons and practicing independently between sessions.
+Volunteer organizers running social badminton sessions with one or two courts and eight to sixteen adult players.
 
 ## Problem
-A note like “work on timing” does not say which passage to repeat, how slowly to start, or what improvement to listen for. Students return having practiced a lot without addressing the teacher's actual request.
+Choosing the next four players interrupts play. New arrivals can be overlooked, friends repeatedly pair together, and the organizer has to remember who just sat out.
 
 ## Core workflow
-1. After a lesson, enter up to three practice tasks in the teacher's wording.
-2. Add a passage reference, starting tempo if relevant, and a clear listening goal.
-3. Open a task during practice and mark attempted sessions with a brief observation.
-4. Before the next lesson, review unresolved questions with the teacher.
+1. Create a session, add player nicknames, and mark who is ready to play.
+2. When a court is free, review a suggested four-player lineup and its two pairs.
+3. Confirm who actually starts; record the game as finished when the court clears.
+4. Pause departing or resting players and continue rotating until the session ends.
 
 ## MVP features
-- Weekly task cards with piece and passage references.
-- Optional tempo and repeat-count fields.
-- One-tap practice attempt log with a short note.
-- Next-lesson question list and printable summary.
+- Ready, resting, and playing player states.
+- Next-game suggestions with a short explanation.
+- Games-played counts and recent partner history.
+- Manual lineup edits, undo, and a session summary.
 
 ## Build approach
-Build an offline Flutter app with SQLite. Keep task definitions separate from dated practice attempts so editing a goal does not erase prior observations. Start with text and manual entry; sheet-music storage, recording analysis, and teacher accounts are outside the MVP.
+Build an offline Flutter app with SQLite for one organizer's device. Use a deterministic heuristic over eligible players and recent games; save lineup confirmation and player-state changes in one transaction. Make the suggestions reproducible from recorded session state. Start without accounts, skill rankings, scores, or competitive tournament brackets.
 
 ## Validation plan
-Recruit eight adult learners and their willing teachers for three lesson cycles. Compare whether learners can explain each week's assignments and whether teachers find the next-lesson summary useful.
+Pilot with four existing social groups. Observe one baseline session and two app-assisted sessions per group, recording organizer effort between games and repeated partnerships.
 
 ## Biggest risk
-Logging could replace focused practice with busywork. Limit the default weekly plan to three tasks and require no duration tracking, streaks, or lengthy daily reports.
-
-## Review rules and pilot decision
-Label each practice log as an attempt rather than proof of mastery. Keep “needs clarification” separate from “not attempted,” and carry questions forward without silently copying every unfinished task into the next week. For example, a task might read “bars 9–12, start at 60 BPM; listen for even eighth notes.” The student confirms its interpretation with the teacher rather than relying on an app-generated exercise.
-
-At each pilot lesson, ask the student to describe their tasks before showing the teacher's notes. Continue if at least six of eight learners accurately explain all active tasks in the final two cycles and their teachers rate the summary useful for choosing the next practice plan. Track task-entry time and skipped logs separately; simplify if median weekly entry exceeds three minutes. Treat the small pilot as a test of clarity and adoption, without claiming it proves improved musical ability.
+A fair-looking rotation may clash with preferences or physical rest needs. Let players rest without penalty, explain suggestions in plain language, and leave final decisions with the organizer.
