@@ -30,3 +30,6 @@ Recruit eight home musicians to compare pairs of their own short mixes. Observe 
 
 ## Biggest risk
 Loudness or timing differences can dominate the comparison. Make alignment and level checks part of setup and describe results as personal listening preferences, not objective measures of mix quality.
+
+## Listening workflow
+Limit each file to 60 seconds for the first release. Let the listener adjust a manual timing offset while filenames are still visible, then choose a region present in both clips. Use a common playback clock so switching sources preserves the musical position. Apply a short crossfade when switching to reduce clicks, and offer restart-from-region-start for passages where a crossfade could obscure an edit. Once a trial begins, lock the region, offset, and gains until it ends.
