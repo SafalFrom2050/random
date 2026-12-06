@@ -33,3 +33,6 @@ Loudness or timing differences can dominate the comparison. Make alignment and l
 
 ## Listening workflow
 Limit each file to 60 seconds for the first release. Let the listener adjust a manual timing offset while filenames are still visible, then choose a region present in both clips. Use a common playback clock so switching sources preserves the musical position. Apply a short crossfade when switching to reduce clicks, and offer restart-from-region-start for passages where a crossfade could obscure an edit. Once a trial begins, lock the region, offset, and gains until it ends.
+
+## Blind-test rules
+Randomize the mapping of source files to A and B for each new trial and keep that mapping fixed throughout the trial. Hide filenames and file metadata during listening; waveform setup happens before the blind phase. Allow unlimited switching and three answers: A preferred, B preferred, or no clear preference. Reveal only after the answer is saved, and record both the mapping and the answer in the export. Repeating a trial creates a new record; it does not replace an earlier answer. This is a preference exercise, not an ABX identification test or a statistical significance claim.
