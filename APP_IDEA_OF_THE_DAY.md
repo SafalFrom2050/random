@@ -36,3 +36,6 @@ Limit each file to 60 seconds for the first release. Let the listener adjust a m
 
 ## Blind-test rules
 Randomize the mapping of source files to A and B for each new trial and keep that mapping fixed throughout the trial. Hide filenames and file metadata during listening; waveform setup happens before the blind phase. Allow unlimited switching and three answers: A preferred, B preferred, or no clear preference. Reveal only after the answer is saved, and record both the mapping and the answer in the export. Repeating a trial creates a new record; it does not replace an earlier answer. This is a preference exercise, not an ABX identification test or a statistical significance claim.
+
+## Levels, files, and recovery
+Provide separate gain trims during setup, with a linked master output control during listening. Ask listeners to compare perceived levels using the same passage; defer automatic loudness matching until it can be evaluated separately. Reject unsupported channel counts, undecodable files, and files over the duration limit with a clear message. Clear the trial when either source changes so an old response cannot be attached to new audio. Keep audio in memory, explain that reloading requires reselecting the files, and allow result export before closing. Do not include audio or absolute local file paths in the export.
