@@ -36,3 +36,6 @@ Require exactly one start card and one explicit finish card. Every other card mu
 
 ## Printing and hints
 Player cards contain only the clue text and a neutral card number. Host placement notes, answers, next-card links, and hints belong in a separately generated host PDF. Show previews of both packs before export and label the files clearly. Number hints by clue and order them from a nudge to a full reveal so the host can choose how much help to give. Editing a clue after export marks that export outdated and asks the host to regenerate both packs from the same project version. Provide a JSON project export for backup; images and rich page layout are deferred.
+
+## Pilot decision
+Give hosts a sample project containing a broken destination, an unreachable card, and a cycle before they create their own hunt. Continue if at least five of six identify and resolve all three problems without assistance and produce their player pack within 30 minutes. Audit every printed player card for answer or placement-note leaks; any leak blocks expansion until fixed. During the playtest, record interruptions caused by missing links separately from ambiguous clues. Ask hosts whether the tool saved preparation effort compared with their normal notes, and revise the editor if they still need a separate spreadsheet to track the route.
