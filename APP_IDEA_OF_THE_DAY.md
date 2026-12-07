@@ -30,3 +30,6 @@ Recruit six first-time hunt hosts to prepare a five-card game. Observe planning,
 
 ## Biggest risk
 Structural checks can make a hunt look ready even when the clue itself is confusing. Label the check as a link audit and require a human playthrough before printing the final pack.
+
+## Link audit rules
+Require exactly one start card and one explicit finish card. Every other card must point to a valid next card; flag cycles, self-links, duplicate card numbers, and cards unreachable from the start. Deleting a destination leaves a visible broken link rather than reconnecting the hunt automatically. Keep acceptable answer variants as host notes for the paper game. The audit checks structure only and cannot determine whether a riddle has another plausible answer.
