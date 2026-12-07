@@ -33,3 +33,6 @@ Structural checks can make a hunt look ready even when the clue itself is confus
 
 ## Link audit rules
 Require exactly one start card and one explicit finish card. Every other card must point to a valid next card; flag cycles, self-links, duplicate card numbers, and cards unreachable from the start. Deleting a destination leaves a visible broken link rather than reconnecting the hunt automatically. Keep acceptable answer variants as host notes for the paper game. The audit checks structure only and cannot determine whether a riddle has another plausible answer.
+
+## Printing and hints
+Player cards contain only the clue text and a neutral card number. Host placement notes, answers, next-card links, and hints belong in a separately generated host PDF. Show previews of both packs before export and label the files clearly. Number hints by clue and order them from a nudge to a full reveal so the host can choose how much help to give. Editing a clue after export marks that export outdated and asks the host to regenerate both packs from the same project version. Provide a JSON project export for backup; images and rich page layout are deferred.
