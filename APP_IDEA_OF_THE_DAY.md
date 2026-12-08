@@ -30,3 +30,6 @@ Recruit eight speakers preparing a real short talk. Compare their first rehearsa
 
 ## Biggest risk
 Managing the timer may distract the speaker or distort the rehearsal. Use a single keyboard action for section changes and test whether a few broad sections are more useful than timing every slide.
+
+## Timing rules
+Separate the total speaking budget from any audience-question allowance. Show unallocated time when section targets do not fill the budget, and flag targets that exceed it. Pausing excludes an interruption from speaking time while retaining it as a separate interval. Revisiting a section adds another interval to that section rather than overwriting its first visit. Allow a speaker to correct an accidental section boundary after rehearsal, marking the correction in the result. If the page reloads during a run, retain saved intervals and mark the unfinished interval unknown instead of inventing its duration.
