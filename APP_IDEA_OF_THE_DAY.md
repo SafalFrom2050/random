@@ -1,41 +1,32 @@
-# App Idea of the Day: Clue Fold
-Date: 2026-12-08 (Japan)
+# App Idea of the Day: Talk Trim
+Date: 2026-12-09 (Japan)
 
 ## Concept
-A planning tool for creating a short printable puzzle hunt and checking that every clue leads somewhere before guests arrive.
+A rehearsal timer that shows speakers which sections of a short presentation consume their time, helping them decide what to cut before the real talk.
 
 ## Target users
-Adults hosting small puzzle evenings for friends at home or in a booked private room.
+People preparing five- to fifteen-minute meetup talks, project demos, or classroom presentations.
 
 ## Problem
-A host can write clever individual clues yet accidentally leave a missing answer, an ambiguous destination, or a hint that gives away the wrong puzzle. Discovering the mistake during play interrupts the evening.
+A stopwatch reveals that a talk is too long but not where the time went. Speakers often rush the ending instead of identifying an explanation or demo that needs shortening.
 
 ## Core workflow
-1. Create numbered clue cards with an expected answer and the next card it unlocks.
-2. Add optional hints and a host-only placement note.
-3. Run a walkthrough that follows the answers through the whole hunt.
-4. Export separate player cards and a host answer sheet for printing.
+1. Create a short outline with section names and a total speaking-time budget.
+2. Rehearse, tapping a large button when moving to the next section.
+3. Review elapsed time per section alongside the speaker's intended allocation.
+4. Add a cut or simplification note and rehearse again.
 
 ## MVP features
-- Clue editor with explicit answer-to-card links.
-- Missing-link and unreachable-card checks.
-- Host walkthrough with revealable hints.
-- Printable player pack and separate answer sheet.
+- Named sections with optional target durations.
+- Large next-section control and keyboard shortcut.
+- Paused and interrupted rehearsal states.
+- Side-by-side rehearsal timing and exportable notes.
 
 ## Build approach
-Build a local browser app with structured project storage and client-side PDF export. Represent clues and links as a small directed graph. Start with linear hunts of three to twelve cards; automatic puzzle generation, online player tracking, and branching team races are outside the MVP.
+Build a desktop browser app with local project storage and a monotonic elapsed timer. Save completed section intervals on every transition. Keep the first release independent of slide software, microphones, and screen recording.
 
 ## Validation plan
-Recruit six first-time hunt hosts to prepare a five-card game. Observe planning, print preparation, and a small playtest with their friends.
+Recruit eight speakers preparing a real short talk. Compare their first rehearsal with a later one after reviewing the section breakdown, asking them to identify specific edits they made.
 
 ## Biggest risk
-Structural checks can make a hunt look ready even when the clue itself is confusing. Label the check as a link audit and require a human playthrough before printing the final pack.
-
-## Link audit rules
-Require exactly one start card and one explicit finish card. Every other card must point to a valid next card; flag cycles, self-links, duplicate card numbers, and cards unreachable from the start. Deleting a destination leaves a visible broken link rather than reconnecting the hunt automatically. Keep acceptable answer variants as host notes for the paper game. The audit checks structure only and cannot determine whether a riddle has another plausible answer.
-
-## Printing and hints
-Player cards contain only the clue text and a neutral card number. Host placement notes, answers, next-card links, and hints belong in a separately generated host PDF. Show previews of both packs before export and label the files clearly. Number hints by clue and order them from a nudge to a full reveal so the host can choose how much help to give. Editing a clue after export marks that export outdated and asks the host to regenerate both packs from the same project version. Provide a JSON project export for backup; images and rich page layout are deferred.
-
-## Pilot decision
-Give hosts a sample project containing a broken destination, an unreachable card, and a cycle before they create their own hunt. Continue if at least five of six identify and resolve all three problems without assistance and produce their player pack within 30 minutes. Audit every printed player card for answer or placement-note leaks; any leak blocks expansion until fixed. During the playtest, record interruptions caused by missing links separately from ambiguous clues. Ask hosts whether the tool saved preparation effort compared with their normal notes, and revise the editor if they still need a separate spreadsheet to track the route.
+Managing the timer may distract the speaker or distort the rehearsal. Use a single keyboard action for section changes and test whether a few broad sections are more useful than timing every slide.
