@@ -30,3 +30,6 @@ Recruit eight bead-art hobbyists to convert a small original image, edit the res
 
 ## Biggest risk
 Screen swatches may resemble real beads poorly, giving an unhelpful pattern despite correct arithmetic. Treat generated colors as suggestions and encourage a small physical sample before committing to the full design.
+
+## Conversion and counting rules
+Make every cell either empty or one selected palette color. Treat fully transparent image regions as empty and let the maker explicitly choose a background for partial transparency before conversion. Use a documented color-distance calculation to assign sampled pixels, with a preview and manual override; do not claim calibrated physical color matching. Count directly from the edited grid after every change, excluding empty cells. Show any optional spare-bead allowance separately from the exact pattern count. Give each palette entry a unique symbol and name so the printout remains readable in grayscale.
