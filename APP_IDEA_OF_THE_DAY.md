@@ -30,3 +30,8 @@ Recruit eight solo creators to review their own rough footage. Compare the time 
 
 ## Biggest risk
 Creators may expect markers to transfer directly into every video editor. Make the first release a clear review checklist with portable text exports, and validate its usefulness before building editor-specific integrations.
+
+## Timecode rules and pilot decision
+Store marker positions as seconds from the source video's start and show hours, minutes, seconds, and milliseconds. These are playback timestamps, not frame-accurate editing timecodes. Validate that range ends follow starts and fall within the loaded duration. If a reselected source has a different filename or duration, require the creator to confirm it and flag existing markers for review; never silently shift notes onto a newly trimmed file. Export the source label and duration with every checklist, omitting absolute local paths.
+
+Have each participant create at least six actionable notes, then return after a day to locate the referenced moments. Continue if at least six of eight locate and explain the intended action for five of their six notes without rewatching the full clip, and median note entry takes under 15 seconds. Compare retrieval time against their baseline notes, count missing or ambiguous references separately, and inspect exported timestamps against playback. Any systematic timestamp offset must be fixed before expanding the pilot.
