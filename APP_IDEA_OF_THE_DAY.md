@@ -30,3 +30,6 @@ Recruit eight creators and test on copies of representative deliverable folders.
 
 ## Biggest risk
 A preview may become stale when another application changes the folder. Recheck the files and destination names immediately before applying the plan, and stop when the reviewed assumptions no longer hold.
+
+## Preview and conflict rules
+Show every selected file in a fixed, user-visible order before assigning sequence numbers; changing the order invalidates the prior preview. Keep extensions unchanged by default and treat replacement as literal text, not a regular expression. Check duplicate destinations, invalid names, and conflicts with unselected files using the target filesystem's naming behavior, including case-only differences. Revalidate at execution rather than relying on preview checks alone. Never overwrite an existing destination; require all flagged conflicts to be resolved before enabling Apply.
