@@ -33,3 +33,8 @@ A preview may become stale when another application changes the folder. Recheck 
 
 ## Preview and conflict rules
 Show every selected file in a fixed, user-visible order before assigning sequence numbers; changing the order invalidates the prior preview. Keep extensions unchanged by default and treat replacement as literal text, not a regular expression. Check duplicate destinations, invalid names, and conflicts with unselected files using the target filesystem's naming behavior, including case-only differences. Revalidate at execution rather than relying on preview checks alone. Never overwrite an existing destination; require all flagged conflicts to be resolved before enabling Apply.
+
+## Recovery and pilot decision
+Write a journal containing the reviewed old names, temporary names, and final names before starting. Move selected files through unique temporary names in the same directory to support swaps, recording each completed step. An interrupted batch remains explicitly incomplete; on reopening, inspect actual file locations and offer a recovery preview rather than blindly replaying steps. Undo must also check for new conflicts and must never replace a file created since the rename. A journal supports recovery but is not a content backup.
+
+Include swap names, case-only changes, an occupied destination, and a simulated mid-batch interruption in the copied pilot folders. Continue if at least seven of eight participants catch the planted conflict without help and can complete and undo a valid batch within five minutes. Verify unchanged file contents and exact original names after recovery for every scenario; any overwrite, missing file, or ambiguous recovery state blocks release until fixed. Keep all filenames and journals on the device.
