@@ -1,40 +1,38 @@
-# App Idea of the Day: Rename Rehearsal
-Date: 2026-12-12 (Japan)
+# App Idea of the Day: Crop Compass
+Date: 2026-12-13 (Japan)
 
 ## Concept
-A desktop tool that lets people preview and check a batch of file renames before applying them, with a saved record for recovery.
+A local image tool that previews several output shapes at once and flags crops that cut through content the creator wants to preserve.
 
 ## Target users
-Freelance photographers and small creative teams organizing exported images or client deliverables.
+Small-event organizers and independent creators adapting one image for posters, thumbnails, and banners.
 
 ## Problem
-A naming rule that looks right on one file can produce duplicates, lose useful numbering, or change an extension across an entire folder. Discovering that after renaming means manually reconstructing the old names.
+A good square composition may lose the event date or a person's face when cropped into a wide banner. Checking each output separately makes these mistakes easy to miss.
 
 ## Core workflow
-1. Select files from one folder and choose a prefix, sequence, or text-replacement rule.
-2. Review a before-and-after table and fix flagged names.
-3. Save the plan and explicitly apply the reviewed changes.
-4. Inspect the result or use the saved mapping to prepare an undo preview.
+1. Open a local image and enter the desired output dimensions.
+2. Draw a few rectangles around essential content, such as a title or subject.
+3. Adjust each crop while reviewing the outputs side by side.
+4. Resolve warnings, then export named images and a reusable project file.
 
 ## MVP features
-- Prefix, sequence numbering, and literal text replacement.
-- Before-and-after preview with conflict indicators.
-- Explicit file ordering and extension preservation.
-- Saved rename journal and reviewed undo operation.
+- User-defined output sizes and simultaneous crop previews.
+- Manually marked essential regions.
+- Full, partial, or excluded region indicators for each crop.
+- Individual crop positioning, export preview, and project backup.
 
 ## Build approach
-Build a Python desktop app with a native folder picker, a table interface, and local JSON journals. Restrict the pilot to regular files in one folder without recursion. Keep the naming engine separate from filesystem operations and use a two-phase rename process for swaps.
+Build a desktop browser app using local file input, canvas previews, and client-side image export. Store crop and region coordinates relative to the source image. Start with PNG and JPEG, a maximum decoded size of 20 megapixels, and up to six outputs per project. Keep the source on the device and require reselecting it when reopening a saved project.
+
+## Crop rules
+Each output uses a crop with the requested aspect ratio, without stretching the source. A crop passes the region check only when every essential rectangle is fully inside it. If the marked content cannot fit at a requested ratio, explain the conflict and let the creator change the crop, revise the essential regions, or remove that output. Never silently shrink or hide a marked region. Show an enlargement warning when the requested output needs more pixels than its crop contains; export still requires an explicit choice.
+
+## MVP scope
+Use custom dimensions rather than claims about current social-platform requirements. Leave automatic face detection, text recognition, background generation, and image retouching outside the first release. Region checks validate geometry, not whether a composition looks good.
 
 ## Validation plan
-Recruit eight creators and test on copies of representative deliverable folders. Observe their ability to identify a bad rule, complete a valid rename, and recover the original names.
+Recruit eight creators with an original image containing a subject and a text element. Ask them to prepare square, portrait, and wide outputs using their usual method, then a comparable image with Crop Compass. Continue if at least six reduce preparation time by 25% and preserve every marked essential region in all accepted outputs. Inspect actual exported files against the preview and requested dimensions; any mismatch blocks release until fixed. Record cases where the requested crops were impossible separately from user mistakes.
 
 ## Biggest risk
-A preview may become stale when another application changes the folder. Recheck the files and destination names immediately before applying the plan, and stop when the reviewed assumptions no longer hold.
-
-## Preview and conflict rules
-Show every selected file in a fixed, user-visible order before assigning sequence numbers; changing the order invalidates the prior preview. Keep extensions unchanged by default and treat replacement as literal text, not a regular expression. Check duplicate destinations, invalid names, and conflicts with unselected files using the target filesystem's naming behavior, including case-only differences. Revalidate at execution rather than relying on preview checks alone. Never overwrite an existing destination; require all flagged conflicts to be resolved before enabling Apply.
-
-## Recovery and pilot decision
-Write a journal containing the reviewed old names, temporary names, and final names before starting. Move selected files through unique temporary names in the same directory to support swaps, recording each completed step. An interrupted batch remains explicitly incomplete; on reopening, inspect actual file locations and offer a recovery preview rather than blindly replaying steps. Undo must also check for new conflicts and must never replace a file created since the rename. A journal supports recovery but is not a content backup.
-
-Include swap names, case-only changes, an occupied destination, and a simulated mid-batch interruption in the copied pilot folders. Continue if at least seven of eight participants catch the planted conflict without help and can complete and undo a valid batch within five minutes. Verify unchanged file contents and exact original names after recovery for every scenario; any overwrite, missing file, or ambiguous recovery state blocks release until fixed. Keep all filenames and journals on the device.
+Rectangles may give false confidence when the image has awkward composition or text near an edge. Keep the visual previews prominent, let users add their own padding around important regions, and require a final human review of each output before export.
