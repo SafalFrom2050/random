@@ -33,3 +33,8 @@ A convenient normalization rule can hide a meaningful change, such as a leading 
 
 ## Matching rules
 Require a nonempty, unique key before classifying a record. Put duplicate-key and missing-key rows in an unresolved view rather than pairing them arbitrarily or reporting them as removed. Treat identifiers as text so “0012” remains distinct from “12.” Let users explicitly opt into trimming whitespace for selected fields, with raw values always visible. Missing columns require a confirmed mapping or exclusion; they are not equivalent to blank cells. Ignore row order, but preserve original row numbers as references in the report. A parsing error stops comparison instead of silently dropping the affected row.
+
+## Report and pilot decision
+Export a standalone HTML report with escaped cell text, source filenames, selected key columns, field mappings, normalization settings, and unresolved counts. Do not interpret imported values as markup or formulas. Keep uploads and external data services outside the MVP; explain that refreshing requires reselecting the two files.
+
+Include reordered rows, leading-zero keys, quoted commas, multiline fields, duplicate keys, a missing column, and planted value edits in the pilot fixture set. Continue if at least seven of eight users identify every planted meaningful change and recognize all unresolved records within ten minutes without assistance. Compare report contents with the known expected differences; any silent row loss or ambiguous match presented as certain blocks release until fixed. Track setup time separately from review time to determine whether column mapping needs simplification.
