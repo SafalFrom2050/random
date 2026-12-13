@@ -30,3 +30,6 @@ Recruit eight people who regularly compare operational lists. Give them represen
 
 ## Biggest risk
 A convenient normalization rule can hide a meaningful change, such as a leading zero in an identifier. Preserve raw values and show comparison settings prominently; default to exact text comparison.
+
+## Matching rules
+Require a nonempty, unique key before classifying a record. Put duplicate-key and missing-key rows in an unresolved view rather than pairing them arbitrarily or reporting them as removed. Treat identifiers as text so “0012” remains distinct from “12.” Let users explicitly opt into trimming whitespace for selected fields, with raw values always visible. Missing columns require a confirmed mapping or exclusion; they are not equivalent to blank cells. Ignore row order, but preserve original row numbers as references in the report. A parsing error stops comparison instead of silently dropping the affected row.
