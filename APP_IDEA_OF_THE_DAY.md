@@ -1,38 +1,32 @@
-# App Idea of the Day: Crop Compass
-Date: 2026-12-13 (Japan)
+# App Idea of the Day: List Delta
+Date: 2026-12-14 (Japan)
 
 ## Concept
-A local image tool that previews several output shapes at once and flags crops that cut through content the creator wants to preserve.
+A local browser tool that compares two CSV exports and produces a readable report of added, removed, and changed records.
 
 ## Target users
-Small-event organizers and independent creators adapting one image for posters, thumbnails, and banners.
+Small teams maintaining product, equipment, or membership lists who receive periodic exports but do not want to build spreadsheet comparison formulas.
 
 ## Problem
-A good square composition may lose the event date or a person's face when cropped into a wide banner. Checking each output separately makes these mistakes easy to miss.
+Two files can look different simply because their rows moved. A manual comparison can miss a changed field or mistakenly treat a duplicate record as a deletion.
 
 ## Core workflow
-1. Open a local image and enter the desired output dimensions.
-2. Draw a few rectangles around essential content, such as a title or subject.
-3. Adjust each crop while reviewing the outputs side by side.
-4. Resolve warnings, then export named images and a reusable project file.
+1. Open an earlier CSV and a later CSV.
+2. Preview parsing and select the column that identifies each record.
+3. Resolve duplicate or missing identifiers and choose fields to compare.
+4. Review changes and export a report with the comparison settings.
 
 ## MVP features
-- User-defined output sizes and simultaneous crop previews.
-- Manually marked essential regions.
-- Full, partial, or excluded region indicators for each crop.
-- Individual crop positioning, export preview, and project backup.
+- Delimiter and header preview for two local files.
+- User-selected record key and column mapping.
+- Added, removed, changed, and unchanged record views.
+- Cell-level differences and downloadable report.
 
 ## Build approach
-Build a desktop browser app using local file input, canvas previews, and client-side image export. Store crop and region coordinates relative to the source image. Start with PNG and JPEG, a maximum decoded size of 20 megapixels, and up to six outputs per project. Keep the source on the device and require reselecting it when reopening a saved project.
-
-## Crop rules
-Each output uses a crop with the requested aspect ratio, without stretching the source. A crop passes the region check only when every essential rectangle is fully inside it. If the marked content cannot fit at a requested ratio, explain the conflict and let the creator change the crop, revise the essential regions, or remove that output. Never silently shrink or hide a marked region. Show an enlargement warning when the requested output needs more pixels than its crop contains; export still requires an explicit choice.
-
-## MVP scope
-Use custom dimensions rather than claims about current social-platform requirements. Leave automatic face detection, text recognition, background generation, and image retouching outside the first release. Region checks validate geometry, not whether a composition looks good.
+Build a desktop browser app that parses files on the device and keeps source data in memory. Start with UTF-8 CSV files up to 10 MB each and one key column per file. Use an indexed key comparison rather than relying on row position. Keep source files unchanged.
 
 ## Validation plan
-Recruit eight creators with an original image containing a subject and a text element. Ask them to prepare square, portrait, and wide outputs using their usual method, then a comparable image with Crop Compass. Continue if at least six reduce preparation time by 25% and preserve every marked essential region in all accepted outputs. Inspect actual exported files against the preview and requested dimensions; any mismatch blocks release until fixed. Record cases where the requested crops were impossible separately from user mistakes.
+Recruit eight people who regularly compare operational lists. Give them representative files with known edits and compare accuracy and active work time against their usual spreadsheet method.
 
 ## Biggest risk
-Rectangles may give false confidence when the image has awkward composition or text near an edge. Keep the visual previews prominent, let users add their own padding around important regions, and require a final human review of each output before export.
+A convenient normalization rule can hide a meaningful change, such as a leading zero in an identifier. Preserve raw values and show comparison settings prominently; default to exact text comparison.
