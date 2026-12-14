@@ -1,40 +1,38 @@
-# App Idea of the Day: List Delta
-Date: 2026-12-14 (Japan)
+# App Idea of the Day: Scale Sheet
+Date: 2026-12-15 (Japan)
 
 ## Concept
-A local browser tool that compares two CSV exports and produces a readable report of added, removed, and changed records.
+A local tool that splits a large craft template across ordinary printer paper, with overlap guides and a test ruler to help assemble it at the intended size.
 
 ## Target users
-Small teams maintaining product, equipment, or membership lists who receive periodic exports but do not want to build spreadsheet comparison formulas.
+Home crafters making full-size paper templates for felt shapes, cardboard props, or decorative lettering.
 
 ## Problem
-Two files can look different simply because their rows moved. A manual comparison can miss a changed field or mistakenly treat a duplicate record as a deletion.
+A printer's fit-to-page setting can quietly shrink a template. Manually dividing a large image also makes alignment difficult and can leave gaps between sheets.
 
 ## Core workflow
-1. Open an earlier CSV and a later CSV.
-2. Preview parsing and select the column that identifies each record.
-3. Resolve duplicate or missing identifiers and choose fields to compare.
-4. Review changes and export a report with the comparison settings.
+1. Open a PNG or JPEG template and enter its intended physical width or height.
+2. Choose paper size, printable margins, and overlap.
+3. Print a calibration page and measure its ruler.
+4. Export numbered tiles, print at actual size, and assemble using shared alignment marks.
 
 ## MVP features
-- Delimiter and header preview for two local files.
-- User-selected record key and column mapping.
-- Added, removed, changed, and unchanged record views.
-- Cell-level differences and downloadable report.
+- Explicit physical-size input with aspect-ratio preservation.
+- A4 and Letter page layouts with editable printer margins.
+- Numbered tiles, overlap marks, and an assembly overview.
+- Separate calibration page and client-side PDF export.
 
 ## Build approach
-Build a desktop browser app that parses files on the device and keeps source data in memory. Start with UTF-8 CSV files up to 10 MB each and one key column per file. Use an indexed key comparison rather than relying on row position. Keep source files unchanged.
+Build a desktop browser app with local image input, canvas previews, and PDF generation on the device. Calculate layouts in millimeters and preserve the requested physical scale in the PDF. Start with raster images up to 20 megapixels and exports up to 25 pages. Leave vector editing and direct printer control outside the MVP.
+
+## Tiling rules
+Use the printable area after margins as each tile's content area. Adjacent tiles repeat the selected overlap rather than stretching or rescaling the image. Require overlap to be smaller than both printable dimensions and show the resulting sheet count before export. Print row-column identifiers and crop guides in the margin, with alignment crosses at corresponding positions in the overlap. Include the intended finished dimensions on the assembly overview.
+
+## Scale check
+The calibration page includes horizontal and vertical 100 mm rulers. Ask the user to verify both on paper and confirm that the print dialog used actual size, without fit-to-page scaling. If either ruler measures incorrectly, explain that the print settings need correction before printing the full template. Keep the printed ruler in the final pack as a check; the app cannot verify a physical print automatically.
 
 ## Validation plan
-Recruit eight people who regularly compare operational lists. Give them representative files with known edits and compare accuracy and active work time against their usual spreadsheet method.
+Recruit eight crafters to print and assemble a six-page template containing known horizontal and vertical reference distances. Continue if at least six complete it within 15 minutes without help and both measured reference distances are within 2 mm over 300 mm. Record paper trimming, printer scaling, and layout defects separately. Check every exported page's dimensions and alignment coordinates against the source layout before expanding the pilot.
 
 ## Biggest risk
-A convenient normalization rule can hide a meaningful change, such as a leading zero in an identifier. Preserve raw values and show comparison settings prominently; default to exact text comparison.
-
-## Matching rules
-Require a nonempty, unique key before classifying a record. Put duplicate-key and missing-key rows in an unresolved view rather than pairing them arbitrarily or reporting them as removed. Treat identifiers as text so “0012” remains distinct from “12.” Let users explicitly opt into trimming whitespace for selected fields, with raw values always visible. Missing columns require a confirmed mapping or exclusion; they are not equivalent to blank cells. Ignore row order, but preserve original row numbers as references in the report. A parsing error stops comparison instead of silently dropping the affected row.
-
-## Report and pilot decision
-Export a standalone HTML report with escaped cell text, source filenames, selected key columns, field mappings, normalization settings, and unresolved counts. Do not interpret imported values as markup or formulas. Keep uploads and external data services outside the MVP; explain that refreshing requires reselecting the two files.
-
-Include reordered rows, leading-zero keys, quoted commas, multiline fields, duplicate keys, a missing column, and planted value edits in the pilot fixture set. Continue if at least seven of eight users identify every planted meaningful change and recognize all unresolved records within ten minutes without assistance. Compare report contents with the known expected differences; any silent row loss or ambiguous match presented as certain blocks release until fixed. Track setup time separately from review time to determine whether column mapping needs simplification.
+Printer margins and driver scaling can spoil an otherwise correct PDF. Make the calibration step quick and prominent, show editable margins, and ask users to inspect a test print before committing to a large pack.
