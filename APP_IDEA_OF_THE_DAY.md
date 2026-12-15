@@ -30,3 +30,6 @@ Recruit eight designers or frontend developers to prepare a project-and-task dem
 
 ## Biggest risk
 Plausible-looking examples may omit the edge cases that expose UI problems. Make scenario choices visible and let users deliberately include empty optional fields, long labels, and unusual but valid values.
+
+## Field rules
+Each field has a stable internal ID, a display name, a type, and a required flag. For numbers, support an inclusive minimum and maximum; for choices, require an explicit list. Dates use a user-chosen calendar range and export as date-only strings. Text comes from editable fictional word lists or supplied examples, with optional length limits. Reject impossible settings before generation, such as a minimum above the maximum. Show the requested and actual counts for optional blanks and long-label scenarios rather than hiding their distribution behind a generic realism setting.
