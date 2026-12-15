@@ -33,3 +33,6 @@ Plausible-looking examples may omit the edge cases that expose UI problems. Make
 
 ## Field rules
 Each field has a stable internal ID, a display name, a type, and a required flag. For numbers, support an inclusive minimum and maximum; for choices, require an explicit list. Dates use a user-chosen calendar range and export as date-only strings. Text comes from editable fictional word lists or supplied examples, with optional length limits. Reject impossible settings before generation, such as a minimum above the maximum. Show the requested and actual counts for optional blanks and long-label scenarios rather than hiding their distribution behind a generic realism setting.
+
+## Linked records
+Generate parent identifiers before dependent records and choose references only from that generated parent set. Keep the first version to acyclic table relationships; explain any cycle and ask the user to simplify it. A required reference cannot target an empty table. Deleting a referenced row produces a visible validation error until the user repairs or removes dependent references. Manual edits remain subject to the same type, required, uniqueness, and reference checks as generated values. Do not imply that a valid dataset covers every rule of the user's application.
