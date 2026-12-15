@@ -36,3 +36,6 @@ Each field has a stable internal ID, a display name, a type, and a required flag
 
 ## Linked records
 Generate parent identifiers before dependent records and choose references only from that generated parent set. Keep the first version to acyclic table relationships; explain any cycle and ask the user to simplify it. A required reference cannot target an empty table. Deleting a referenced row produces a visible validation error until the user repairs or removes dependent references. Manual edits remain subject to the same type, required, uniqueness, and reference checks as generated values. Do not imply that a valid dataset covers every rule of the user's application.
+
+## Reproducibility and export
+Save the schema, seed, value lists, generator version, and manual overrides in the project file. The same project and generator version must recreate the same records; changing the seed creates a new preview without discarding saved edits until the user chooses how to proceed. Export one JSON bundle or one CSV per table, plus a manifest describing field types, row counts, and relationships. Mark exports clearly as fictional sample data. CSV exports must use documented escaping and offer spreadsheet-safe handling of formula-like text, while the JSON export preserves exact values.
