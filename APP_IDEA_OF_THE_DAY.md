@@ -1,38 +1,32 @@
-# App Idea of the Day: Scale Sheet
-Date: 2026-12-15 (Japan)
+# App Idea of the Day: Sample Town
+Date: 2026-12-16 (Japan)
 
 ## Concept
-A local tool that splits a large craft template across ordinary printer paper, with overlap guides and a test ruler to help assemble it at the intended size.
+A local visual tool for creating small, internally consistent fictional datasets for product demos and UI prototypes.
 
 ## Target users
-Home crafters making full-size paper templates for felt shapes, cardboard props, or decorative lettering.
+Designers and frontend developers who need believable sample projects, tasks, or inventory records without copying production data.
 
 ## Problem
-A printer's fit-to-page setting can quietly shrink a template. Manually dividing a large image also makes alignment difficult and can leave gaps between sheets.
+Handwritten demo rows often disagree: a task refers to a project that does not exist, a status count differs from the detail view, or every record has the same unrealistic short title.
 
 ## Core workflow
-1. Open a PNG or JPEG template and enter its intended physical width or height.
-2. Choose paper size, printable margins, and overlap.
-3. Print a calibration page and measure its ruler.
-4. Export numbered tiles, print at actual size, and assemble using shared alignment marks.
+1. Define a few tables and their fields.
+2. Add simple constraints and links between tables.
+3. Generate and inspect a small dataset, then edit selected examples.
+4. Validate the result and export it for the prototype.
 
 ## MVP features
-- Explicit physical-size input with aspect-ratio preservation.
-- A4 and Letter page layouts with editable printer margins.
-- Numbered tiles, overlap marks, and an assembly overview.
-- Separate calibration page and client-side PDF export.
+- Visual field editor with text, number, choice, date, and identifier types.
+- Links to existing records in another table.
+- Row preview, editable examples, and validation messages.
+- JSON and CSV exports with a reusable project definition.
 
 ## Build approach
-Build a desktop browser app with local image input, canvas previews, and PDF generation on the device. Calculate layouts in millimeters and preserve the requested physical scale in the PDF. Start with raster images up to 20 megapixels and exports up to 25 pages. Leave vector editing and direct printer control outside the MVP.
-
-## Tiling rules
-Use the printable area after margins as each tile's content area. Adjacent tiles repeat the selected overlap rather than stretching or rescaling the image. Require overlap to be smaller than both printable dimensions and show the resulting sheet count before export. Print row-column identifiers and crop guides in the margin, with alignment crosses at corresponding positions in the overlap. Include the intended finished dimensions on the assembly overview.
-
-## Scale check
-The calibration page includes horizontal and vertical 100 mm rulers. Ask the user to verify both on paper and confirm that the print dialog used actual size, without fit-to-page scaling. If either ruler measures incorrectly, explain that the print settings need correction before printing the full template. Keep the printed ruler in the final pack as a check; the app cannot verify a physical print automatically.
+Build a desktop browser app that generates and validates records on the device. Use a seeded random generator and explicit user-defined value lists. Start with up to five tables and 1,000 total rows. Leave production imports, remote database connections, and AI text generation outside the MVP.
 
 ## Validation plan
-Recruit eight crafters to print and assemble a six-page template containing known horizontal and vertical reference distances. Continue if at least six complete it within 15 minutes without help and both measured reference distances are within 2 mm over 300 mm. Record paper trimming, printer scaling, and layout defects separately. Check every exported page's dimensions and alignment coordinates against the source layout before expanding the pilot.
+Recruit eight designers or frontend developers to prepare a project-and-task demo dataset. Compare preparation effort and consistency defects with their normal handwritten fixtures.
 
 ## Biggest risk
-Printer margins and driver scaling can spoil an otherwise correct PDF. Make the calibration step quick and prominent, show editable margins, and ask users to inspect a test print before committing to a large pack.
+Plausible-looking examples may omit the edge cases that expose UI problems. Make scenario choices visible and let users deliberately include empty optional fields, long labels, and unusual but valid values.
