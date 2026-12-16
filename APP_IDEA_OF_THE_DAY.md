@@ -30,3 +30,6 @@ Recruit eight designers or developers selecting type for a real prototype. Compa
 
 ## Biggest risk
 A controlled specimen may be mistaken for a faithful preview of every device or application. Label previews with their rendering context and ask users to confirm the chosen type in the actual product before adopting it.
+
+## Comparison rules
+Wait for each font to finish loading before measuring or displaying layout results; a failed font gets an error card rather than an unlabeled fallback preview. Keep sample text, container width, font size, and spacing identical across candidates until an override is explicitly enabled. Show each override beside its card and include it in exports. Mark horizontal overflow and display line counts, but do not rank fonts by compactness. Provide user-selected sample characters for manual glyph inspection; successful file loading does not establish complete language coverage or readability.
