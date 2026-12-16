@@ -33,3 +33,8 @@ A controlled specimen may be mistaken for a faithful preview of every device or 
 
 ## Comparison rules
 Wait for each font to finish loading before measuring or displaying layout results; a failed font gets an error card rather than an unlabeled fallback preview. Keep sample text, container width, font size, and spacing identical across candidates until an override is explicitly enabled. Show each override beside its card and include it in exports. Mark horizontal overflow and display line counts, but do not rank fonts by compactness. Provide user-selected sample characters for manual glyph inspection; successful file loading does not establish complete language coverage or readability.
+
+## Export and pilot decision
+Save text samples, widths, settings, and font filenames in a JSON project. Reopening requires reselecting fonts and confirms missing files before restoring comparisons. Export a static specimen image and a plain-text settings summary without embedding the font files; the user remains responsible for their font permissions. Explain that a specimen image preserves this rendering, while live text may wrap differently elsewhere.
+
+Give each participant three candidates and samples containing a long heading, short button labels, punctuation, and any scripts relevant to their project. Continue if at least six of eight identify every planted width overflow and produce a reproducible preferred setup within ten minutes without assistance. Compare elapsed setup time against their baseline workflow, inspect exports for lost settings, and ask whether the chosen sample set exposed a real issue. Treat glyph coverage and final-product readability as separate checks rather than claiming the tool certifies either.
