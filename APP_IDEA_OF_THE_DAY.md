@@ -1,40 +1,38 @@
-# App Idea of the Day: Type Trial
-Date: 2026-12-17 (Japan)
+# App Idea of the Day: Story Baton
+Date: 2026-12-18 (Japan)
 
 ## Concept
-A local typography workbench that compares fonts using the actual headings, labels, and paragraphs a designer needs to fit.
+A pass-the-phone party game in which each player continues a story after seeing only the previous contribution's final sentence, followed by a full-story reveal.
 
 ## Target users
-Independent designers and frontend developers selecting typography for a small website or app prototype.
+Groups of three to eight adult friends looking for a short creative game around one table.
 
 ## Problem
-A font specimen may look attractive while the real product title wraps awkwardly or a button label becomes too wide. Testing each candidate in a separate mockup makes comparisons slow and inconsistent.
+Collaborative stories can be dominated by the quickest speaker. A paper-based hidden-story game gives everyone a turn, but folding, passing, and deciphering handwriting interrupts the flow.
 
 ## Core workflow
-1. Paste a small set of real text samples and define preview widths.
-2. Load candidate font files from the device.
-3. Compare the samples under shared size, spacing, and line-height settings.
-4. Save preferred combinations and export a specimen with the chosen settings.
+1. Choose player nicknames, the number of rounds, and an optional opening prompt.
+2. Each player privately reads the available final sentence and writes a short continuation.
+3. A neutral handover screen hides the story before the phone passes to the next player.
+4. After the final turn, reveal the complete story and optionally save a text copy.
 
 ## MVP features
-- Local font loading and editable text samples.
-- Side-by-side cards at user-defined widths.
-- Shared controls with explicit per-candidate overrides.
-- Wrapping and overflow indicators plus a project export.
+- One-device turn order for three to eight players.
+- Hidden contributions with an explicit handover screen.
+- One- or two-round games and editable opening prompts.
+- Full-story reveal and local text export.
+
+## Turn rules
+Ask players to enter the contribution body and a separate final sentence so the game does not have to guess sentence boundaries across languages. Preview exactly what the next player will see before submission. Submitting locks the turn and returns to a neutral screen; the next player taps their nickname to reveal the prompt. Allow a skip that preserves the last available sentence. Never reveal earlier contributions during an active game. Offer a shared decision to end early and reveal what has been written.
 
 ## Build approach
-Build a desktop browser app using local file inputs and browser font rendering. Keep fonts and text on the device. Start with static WOFF2 and TTF files, up to four candidates, and a small set of text blocks. Variable-font axis controls, online font search, and automatic font recommendations are outside the MVP.
+Build an offline mobile web app with a simple state machine for setup, writing, handover, and reveal. Save each submitted turn and the next-player index together in local browser storage. On reopening an unfinished game, show the neutral handover screen rather than private text. Keep the first release text-only, without accounts, networking, public stories, or automated writing.
 
 ## Validation plan
-Recruit eight designers or developers selecting type for a real prototype. Compare their usual mockup workflow with Type Trial for identifying unsuitable candidates and recording a preferred setup.
+Recruit six groups for two games each. Observe setup time, accidental reveals, handover confusion, and whether quieter members get their expected turns. Continue if at least five groups finish their first game without facilitator help and choose to play the second. Require zero unintended displays of earlier contributions during observed handovers; fix any such issue before expanding the pilot. Ask whether separate final-sentence entry feels useful or cumbersome, and shorten the writing form if it repeatedly delays turns.
 
 ## Biggest risk
-A controlled specimen may be mistaken for a faithful preview of every device or application. Label previews with their rendering context and ask users to confirm the chosen type in the actual product before adopting it.
+The interface can hide too much context and leave players staring at a blank page. Keep an optional opening theme visible throughout, provide a small set of built-in starter prompts, and test whether the final-sentence format supplies enough direction without exposing the whole story.
 
-## Comparison rules
-Wait for each font to finish loading before measuring or displaying layout results; a failed font gets an error card rather than an unlabeled fallback preview. Keep sample text, container width, font size, and spacing identical across candidates until an override is explicitly enabled. Show each override beside its card and include it in exports. Mark horizontal overflow and display line counts, but do not rank fonts by compactness. Provide user-selected sample characters for manual glyph inspection; successful file loading does not establish complete language coverage or readability.
-
-## Export and pilot decision
-Save text samples, widths, settings, and font filenames in a JSON project. Reopening requires reselecting fonts and confirms missing files before restoring comparisons. Export a static specimen image and a plain-text settings summary without embedding the font files; the user remains responsible for their font permissions. Explain that a specimen image preserves this rendering, while live text may wrap differently elsewhere.
-
-Give each participant three candidates and samples containing a long heading, short button labels, punctuation, and any scripts relevant to their project. Continue if at least six of eight identify every planted width overflow and produce a reproducible preferred setup within ten minutes without assistance. Compare elapsed setup time against their baseline workflow, inspect exports for lost settings, and ask whether the chosen sample set exposed a real issue. Treat glyph coverage and final-product readability as separate checks rather than claiming the tool certifies either.
+## Data and scope
+Keep stories on the device and provide a clear delete-game action. Export only after the reveal, with a preview of whether nicknames are included. Explain that hiding turns within the game is a social play feature, not a secure barrier against someone inspecting the device.
