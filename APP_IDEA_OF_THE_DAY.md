@@ -44,7 +44,19 @@ Backups contain a schema version and all records as JSON. Restore first validate
 Local-only storage makes the first version usable without an account, but browser storage can be cleared. Show when the last backup was downloaded and offer a backup after finishing a cycle. Do not claim that a downloaded file has been stored safely elsewhere or that local data is synchronized between phones.
 
 ## Validation plan
-Observe eight home growers mapping one real tray each, then invite them to use the prototype for three weeks. Measure setup time, wrong-cell updates, and whether records remain useful when plugs move. Continue only if at least six growers return to record observations on three separate days and can identify five sampled cells without consulting another note.
+Recruit eight home growers who are already starting a real tray; run a three-week pilot without prescribing sowing dates or plant care. Use these decision gates:
+
+| Check | Method | Pass criterion |
+| --- | --- | --- |
+| Setup effort | Time tray creation and assignment of 24 occupied cells across three varieties | At least six growers finish within four minutes without facilitator help |
+| Cell accuracy | Ask each grower to update five specified cells, including a bulk selection | At least 38 of 40 updates hit the intended cells; every mistaken update can be undone |
+| Orientation | Revisit the same tray after physically turning it | At least seven growers identify A1 correctly using the physical marker |
+| Repeat usefulness | Review dated records and conduct a short interview | At least six growers log observations on three separate days and identify five sampled cells without a second notebook |
+| Recovery | Export, clear a test copy, and restore on another browser | All eight test collections preserve assignments, observations, and cycle summaries exactly |
+
+Test reuse separately with a prepared tray: transplant one plug, clear another, and resow both. Confirm that earlier cycle records remain accessible and that summary denominators do not include the new sowing in the old cycle.
+
+Record only task outcomes and voluntary feedback for the pilot. If setup or repeat-use gates fail, try a row-level map and repeat the relevant tasks before building cloud features. If errors mainly come from orientation, redesign the physical marker and tray header before expanding the pilot.
 
 ## Biggest risk
 Recording observations may become more work than using physical labels. Keep bulk actions fast and test the app at the tray, with one hand holding a phone. The product should complement a durable orientation label rather than assume growers can recognize a rotated tray.
