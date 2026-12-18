@@ -1,38 +1,34 @@
-# App Idea of the Day: Story Baton
-Date: 2026-12-18 (Japan)
+# App Idea of the Day: Sprout Grid
+Date: 2026-12-19 (Japan)
 
 ## Concept
-A pass-the-phone party game in which each player continues a story after seeing only the previous contribution's final sentence, followed by a full-story reveal.
+A simple visual notebook that maps a seed tray cell by cell, so home growers can remember what they sowed, see where seedlings emerged, and record which plugs they transplanted.
 
 ## Target users
-Groups of three to eight adult friends looking for a short creative game around one table.
+Home gardeners starting several varieties in reusable seed trays on a windowsill or small greenhouse bench.
 
 ## Problem
-Collaborative stories can be dominated by the quickest speaker. A paper-based hidden-story game gives everyone a turn, but folding, passing, and deciphering handwriting interrupts the flow.
+Plant labels often identify only a row, while sowing dates and observations live in separate notes. Once a few plugs move or labels fade, growers lose the connection between a cell and its variety. A tray photograph captures appearance but does not preserve a usable record of each cell.
 
 ## Core workflow
-1. Choose player nicknames, the number of rounds, and an optional opening prompt.
-2. Each player privately reads the available final sentence and writes a short continuation.
-3. A neutral handover screen hides the story before the phone passes to the next player.
-4. After the final turn, reveal the complete story and optionally save a text copy.
+1. Create a tray with a name, row count, column count, and a clearly marked top-left corner.
+2. Select a group of cells, assign a variety, and record the sowing date.
+3. Open the tray during a check and mark cells where a seedling has visibly emerged.
+4. Mark plugs as transplanted or cleared, adding an optional destination note.
+5. Review the completed tray before starting a fresh sowing cycle.
 
 ## MVP features
-- One-device turn order for three to eight players.
-- Hidden contributions with an explicit handover screen.
-- One- or two-round games and editable opening prompts.
-- Full-story reveal and local text export.
-
-## Turn rules
-Ask players to enter the contribution body and a separate final sentence so the game does not have to guess sentence boundaries across languages. Preview exactly what the next player will see before submission. Submitting locks the turn and returns to a neutral screen; the next player taps their nickname to reveal the prompt. Allow a skip that preserves the last available sentence. Never reveal earlier contributions during an active game. Offer a shared decision to end early and reveal what has been written.
+- Rectangular tray maps up to 12 rows by 12 columns, with labeled coordinates.
+- Bulk cell selection for assigning varieties and recording observations.
+- A dated activity log and undo for the most recent action.
+- A summary of occupied, emerged, and transplanted cells.
+- Local storage with a downloadable backup and restore.
 
 ## Build approach
-Build an offline mobile web app with a simple state machine for setup, writing, handover, and reveal. Save each submitted turn and the next-player index together in local browser storage. On reopening an unfinished game, show the neutral handover screen rather than private text. Keep the first release text-only, without accounts, networking, public stories, or automated writing.
+Build a mobile-friendly web app with a tray grid, a short action panel, and an activity log. Store tray definitions, sowing cycles, cell assignments, and dated observations on the device. Use large touch targets and text or symbols alongside color. Keep accounts, cloud sync, image recognition, and growing advice outside the first release.
 
 ## Validation plan
-Recruit six groups for two games each. Observe setup time, accidental reveals, handover confusion, and whether quieter members get their expected turns. Continue if at least five groups finish their first game without facilitator help and choose to play the second. Require zero unintended displays of earlier contributions during observed handovers; fix any such issue before expanding the pilot. Ask whether separate final-sentence entry feels useful or cumbersome, and shorten the writing form if it repeatedly delays turns.
+Observe eight home growers mapping one real tray each, then invite them to use the prototype for three weeks. Measure setup time, wrong-cell updates, and whether records remain useful when plugs move. Continue only if at least six growers return to record observations on three separate days and can identify five sampled cells without consulting another note.
 
 ## Biggest risk
-The interface can hide too much context and leave players staring at a blank page. Keep an optional opening theme visible throughout, provide a small set of built-in starter prompts, and test whether the final-sentence format supplies enough direction without exposing the whole story.
-
-## Data and scope
-Keep stories on the device and provide a clear delete-game action. Export only after the reveal, with a preview of whether nicknames are included. Explain that hiding turns within the game is a social play feature, not a secure barrier against someone inspecting the device.
+Recording observations may become more work than using physical labels. Keep bulk actions fast and test the app at the tray, with one hand holding a phone. The product should complement a durable orientation label rather than assume growers can recognize a rotated tray.
