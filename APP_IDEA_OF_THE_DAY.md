@@ -35,6 +35,14 @@ Report "cells with observed emergence / cells sown" for a cycle, including cells
 ## Build approach
 Build a mobile-friendly web app with a tray grid, a short action panel, and an activity log. Store tray definitions, sowing cycles, cell assignments, and dated observations on the device. Use large touch targets and text or symbols alongside color. Keep accounts, cloud sync, image recognition, and growing advice outside the first release.
 
+
+## Storage and recovery design
+Use stable IDs for trays, cycles, cell assignments, and actions. An action records its time, affected coordinates, and previous and resulting values. Save each bulk action and its resulting cell states in one local database transaction so an interrupted save cannot update half a selection. Undo appends a compensating action; it does not silently erase the observation log.
+
+Backups contain a schema version and all records as JSON. Restore first validates dimensions, IDs, and referenced assignments, then previews tray names and counts. Import as a separate collection by default, with no automatic merging or overwriting. Let users export a readable CSV of cell assignments and observations as well.
+
+Local-only storage makes the first version usable without an account, but browser storage can be cleared. Show when the last backup was downloaded and offer a backup after finishing a cycle. Do not claim that a downloaded file has been stored safely elsewhere or that local data is synchronized between phones.
+
 ## Validation plan
 Observe eight home growers mapping one real tray each, then invite them to use the prototype for three weeks. Measure setup time, wrong-cell updates, and whether records remain useful when plugs move. Continue only if at least six growers return to record observations on three separate days and can identify five sampled cells without consulting another note.
 
