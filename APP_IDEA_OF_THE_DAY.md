@@ -24,6 +24,14 @@ Plant labels often identify only a row, while sowing dates and observations live
 - A summary of occupied, emerged, and transplanted cells.
 - Local storage with a downloadable backup and restore.
 
+
+## Tray and observation rules
+Give each tray an orientation marker that the grower copies onto the physical tray. Always show coordinates such as A1 and B3; rotating the phone must not rotate the logical map. Confirm the tray name and selected coordinates before applying a bulk update, then offer undo.
+
+Use explicit states: empty, sown, emerged, transplanted, and cleared. Transplanted and cleared cells retain their variety and dates in the current cycle. Reusing those cells starts a new cycle record instead of overwriting the old assignment. A cell can contain several seeds, but the MVP tracks the plug as one unit; a note can describe thinning or multiple seedlings.
+
+Report "cells with observed emergence / cells sown" for a cycle, including cells later transplanted. Label this as cell emergence, not a seed germination percentage. Never mark a cell failed merely because time has passed. Let users record no emergence observed on a chosen date without guessing its cause.
+
 ## Build approach
 Build a mobile-friendly web app with a tray grid, a short action panel, and an activity log. Store tray definitions, sowing cycles, cell assignments, and dated observations on the device. Use large touch targets and text or symbols alongside color. Keep accounts, cloud sync, image recognition, and growing advice outside the first release.
 
