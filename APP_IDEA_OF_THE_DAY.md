@@ -42,7 +42,20 @@ Generate self-contained HTML label sheets and a separate printable checklist fro
 CSV import maps columns to fields and previews rows before saving. Treat every row as a new work in the MVP; do not guess duplicate identity from matching titles. Backups include source records, editions, and a schema version. Restore validates required fields and ID references, then imports into a separate exhibition so existing work remains intact.
 
 ## Validation plan
-Ask six small-show organizers to prepare a sample exhibition of 20 works and match printed labels to a mock installation. Continue if at least five finish without facilitator help, all seeded missing required fields are caught, and no label is assigned to the wrong work. Include a late title correction to see whether they can identify which sheet needs reprinting.
+Run a preparation task with six organizers using 20 fictional works each, followed by a supervised trial at two small real exhibitions. Include long titles, two collaborating artists, non-Latin names, omitted optional fields, and two works with the same title.
+
+| Decision gate | Method | Target |
+| --- | --- | --- |
+| Preparation effort | Time import, review, and export after providing a ready CSV | At least five of six organizers finish within 12 minutes without facilitator help |
+| Content review | Seed three empty required fields and two labels that overflow | All five issues are identified before export in every session |
+| Physical output | Print test sheets on two available printers and measure the test rectangle | Within 2 mm of its stated dimensions after setup, with no clipped text |
+| Placement | Match each set of 20 labels to numbered mock artworks | Zero incorrect matches across 120 placements |
+| Late correction | Change one title, reorder the works, and create a new edition | All six organizers find the superseded output and replacement sheets without mixing editions |
+| Real usefulness | Observe installation at two exhibitions and interview the organizers | Both finish label placement without a separate hand-built artwork-to-label list |
+
+Also verify that restoring a backup reproduces all frozen edition text and sheet membership, and that editing a draft cannot mutate an older edition. Test keyboard navigation and ensure required-field and overflow warnings are readable without relying on color.
+
+If placement errors occur, redesign the shared ID and checklist before adding templates. If preparation is slow despite clean source data, simplify the import and review screens and repeat that task. Expand beyond the pilot only after both real exhibitions complete a correction and reprint successfully.
 
 ## Biggest risk
 A polished preview may encourage organizers to trust inaccurate source details. Require a deliberate content review before freezing an edition, keep unknown values visible, and make it easy to send a plain-text proof to the artist for checking. The app cannot verify authorship or whether an artwork description is correct.
