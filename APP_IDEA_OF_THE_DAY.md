@@ -24,6 +24,13 @@ Artwork details arrive in different formats. Organizers copy them into individua
 - Printable label sheets and a checklist using the same work IDs.
 - Saved print editions so corrections can be traced to a specific output.
 
+## Review and installation rules
+Assign a stable short ID such as W012 when a work is created; never derive it from its current row number. Reordering or removing other works must not change that ID. Show the ID on the label in small type and prominently on the checklist; the organizer also attaches it temporarily to the back of the work or its packing.
+
+Require at least one artist name and a title. Allow an explicitly entered "Untitled" title, while an empty title remains an unresolved issue. Year and medium may be omitted deliberately. Preserve multiple artist names and entered punctuation; do not silently shorten names to fit. A sale price is outside the first template.
+
+Before freezing an edition, show every unresolved field and overflowing label. Block export until the organizer supplies, deliberately omits where permitted, or corrects each affected value. Changing a frozen work creates a draft for the next edition. Mark earlier editions as superseded without changing their contents. On a new edition, list changed work IDs and the sheets that now contain them; advise replacing the old printed sheet set rather than mixing editions.
+
 ## Build approach
 Build a desktop-first web app with an artwork table, a label preview, and a print view. Keep exhibition records in local browser storage and offer a backup download. Generate output from an immutable print-edition snapshot rather than from the live editing form. Begin with one language per exhibition; accounts, payments, artwork sales, translation, and QR destinations are outside the MVP.
 
