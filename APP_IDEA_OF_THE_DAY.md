@@ -34,6 +34,13 @@ Before freezing an edition, show every unresolved field and overflowing label. B
 ## Build approach
 Build a desktop-first web app with an artwork table, a label preview, and a print view. Keep exhibition records in local browser storage and offer a backup download. Generate output from an immutable print-edition snapshot rather than from the live editing form. Begin with one language per exhibition; accounts, payments, artwork sales, translation, and QR destinations are outside the MVP.
 
+## Print and data design
+Use exhibition, artwork, and print-edition records with stable IDs. An edition stores the exact text, template dimensions, type size, work order, and sheet membership used for that output. The checklist carries the edition number and each work's sheet number, so it can be reconciled with the label sheets.
+
+Generate self-contained HTML label sheets and a separate printable checklist from the same snapshot. Keep text as text, escape imported content, and exclude remote fonts and assets. Measure text with the actual bundled font before pagination; flag anything that exceeds its box instead of clipping it. Offer A4 and US Letter presets with explicit margins. Include a measured test rectangle and ask users to print one sheet at actual size before printing the full set. Browser and printer settings can still alter the physical result.
+
+CSV import maps columns to fields and previews rows before saving. Treat every row as a new work in the MVP; do not guess duplicate identity from matching titles. Backups include source records, editions, and a schema version. Restore validates required fields and ID references, then imports into a separate exhibition so existing work remains intact.
+
 ## Validation plan
 Ask six small-show organizers to prepare a sample exhibition of 20 works and match printed labels to a mock installation. Continue if at least five finish without facilitator help, all seeded missing required fields are caught, and no label is assigned to the wrong work. Include a late title correction to see whether they can identify which sheet needs reprinting.
 
