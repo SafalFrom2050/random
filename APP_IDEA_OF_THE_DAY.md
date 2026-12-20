@@ -36,8 +36,27 @@ Thread status is manually set to open, resolved, or dropped. Learning every link
 ## Build approach
 Build a tablet-friendly web app with campaign setup, clue cards, a character grid, and a session recap. Keep all data on the game master's device and save after each action. Start with manual notes and explicit character selection. Player accounts, automated transcription, generated mysteries, virtual tabletop integrations, and shared player views are outside the MVP.
 
+## Data and interaction design
+Store campaigns, characters, sessions, clues, threads, and reveal events under stable IDs. Events include the affected characters, recorded state, source session, and timestamp. Save each multi-character action and resulting grid state in one local database transaction. A correction refers to the original event so the recap can distinguish a correction from a new fictional reveal.
+
+Provide keyboard navigation and labeled states alongside color. On a phone, use a clue card with a character checklist instead of squeezing the entire grid into the screen. Show confirmation after saving and keep the latest action available for correction. Preserve draft notes separately so an unfinished note does not count as a reveal.
+
+Backups use a versioned JSON format. Validate IDs and references before restoring into a separate campaign copy, with no automatic merging. Include a readable Markdown export for the game master's personal notes. Explain that local browser storage can be cleared and prompt for a backup at session end; downloading a backup does not prove it has been stored elsewhere safely.
+
 ## Validation plan
-Recruit six game masters for a scripted encounter, then invite four to use the prototype for two real sessions. Measure how quickly they record reveals and answer who encountered a clue. Proceed if at least five of six complete the scripted task without help and at least three of four real-session testers choose to keep using it.
+Start with six game masters using the same prepared mystery: five characters, twelve clues, and three threads. Include a private reveal to two characters, an in-fiction retelling, a late-joining character, an uncertain old note, and a mistaken whole-party action.
+
+| Decision gate | Measurement | Target |
+| --- | --- | --- |
+| Recording speed | Time five prewritten reveal actions after a brief introduction | Median under eight seconds, with no wrong-character records left uncorrected |
+| Knowledge lookup | Ask ten questions per tester against the scripted event history | At least 57 of 60 answers match the recorded encounters, including uncertain entries |
+| Late arrival | Add a character after an earlier whole-party reveal | No historical reveal is inherited in any test |
+| Correction clarity | Correct the mistaken whole-party action and inspect the recap | All six testers find both the corrected state and its reason |
+| Recovery | Export and restore the prepared campaign in another browser | All IDs, reveal states, thread links, and corrections match |
+
+Then invite four testers to use it for two real sessions. Ask them to tally moments when logging interrupts conversation and note whether a recap helps them prepare the next session. Continue if at least three use it in both sessions, report no more than two disruptive logging pauses per session, and choose to keep using it. Do not collect recordings or campaign text; task timings, error counts, and voluntary feedback are enough.
+
+If recording is too slow, simplify the character picker before adding features. If lookup accuracy is poor, revise state wording and source visibility, then repeat the scripted task. Do not expand into player sharing until the game-master-only workflow proves useful.
 
 ## Biggest risk
 Recording knowledge can interrupt play while still giving a false sense of certainty. Treat an entry as evidence that a character encountered information, not proof that the player remembers or understands it. Keep actions brief and show the recorded source and session whenever the grid is inspected.
