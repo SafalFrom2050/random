@@ -24,6 +24,15 @@ Session notes record what happened but rarely make it easy to answer "Who actual
 - Filters for unrevealed clues, partial-party reveals, and open threads.
 - Local campaign backup and restore.
 
+## Reveal and correction rules
+Use three visible per-character states: not recorded, encountered, and uncertain. "Not recorded" must never be presented as proof that a character does not know something. Record an encountered state only through a deliberate action, with a session and optional scene note. Let the game master mark an older entry uncertain when their notes disagree.
+
+A "whole party" action previews the currently active characters before saving. A character who joins later does not inherit earlier reveals, and retiring a character preserves their history. Sharing a clue within the fiction is another explicit reveal event; the app does not infer it from characters being in the same scene.
+
+Keep clue text separate from reveal events. Editing a clue's private explanation must not change who encountered it. Offer a short player-facing wording field for the game master's own reference, without sending anything to players. Correcting a mistaken reveal records the changed characters and reason in the session log, then updates the grid.
+
+Thread status is manually set to open, resolved, or dropped. Learning every linked clue does not automatically resolve a thread. The recap highlights threads with no recorded reveals as prompts for review rather than declaring the story blocked.
+
 ## Build approach
 Build a tablet-friendly web app with campaign setup, clue cards, a character grid, and a session recap. Keep all data on the game master's device and save after each action. Start with manual notes and explicit character selection. Player accounts, automated transcription, generated mysteries, virtual tabletop integrations, and shared player views are outside the MVP.
 
