@@ -24,6 +24,13 @@ A normal music player makes it awkward to replay a short phrase and pause long e
 - Saved bookmarks grouped by audio file.
 - Visible listening, speaking, and paused states, with keyboard controls.
 
+## Loop and interruption rules
+Require a selection of 0.5–30 seconds wholly inside the file. Provide 0.1-second boundary nudges, a reset action, and a preview that plays once without entering practice mode. Edits during practice pause the cycle and require a new start.
+
+Offer a speaking gap of 1–20 seconds and 1–20 repetitions. Count a repetition only after the phrase and its following gap finish. Show "Listen 2 of 5" or "Speak 2 of 5" as text, with an optional quiet transition cue disabled by default. Pausing preserves the completed count; resuming restarts the current repetition from the phrase beginning.
+
+Stop playback when the page is hidden and return visibly paused. Do not promise background practice in the first release. A seek outside the selection also pauses practice rather than unexpectedly jumping back into a loop.
+
 ## Build approach
 Build a desktop-first web app with a simple timeline, large practice controls, and a bookmark list. Play user-selected local files without uploading them. Save bookmark metadata on the device and provide an export. Start with normal-speed playback; transcription, translation, scoring, microphone recording, streaming links, and accounts are outside the MVP.
 
