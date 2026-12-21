@@ -34,6 +34,13 @@ Stop playback when the page is hidden and return visibly paused. Do not promise 
 ## Build approach
 Build a desktop-first web app with a simple timeline, large practice controls, and a bookmark list. Play user-selected local files without uploading them. Save bookmark metadata on the device and provide an export. Start with normal-speed playback; transcription, translation, scoring, microphone recording, streaming links, and accounts are outside the MVP.
 
+## Playback and file recovery design
+Use a small state machine for ready, listening, speaking gap, paused, and complete. Prefer decoded audio scheduled against the audio clock for phrase boundaries and gaps. Set an initial input limit of 25 MB and ten minutes, and reject a decoded file above a documented memory budget with an actionable message. Do not silently fall back to imprecise looping after a decode failure.
+
+Keep the source file in memory only for the open session. Store bookmark IDs, file metadata, boundaries, notes, and practice settings in a local database. On reopening, ask the learner to select the source file again. Compare name, byte size, and duration as a reconnection hint, then require a phrase preview; those properties cannot prove that two recordings are identical.
+
+Export a versioned JSON bookmark backup. Validate times and settings on restore and import into a separate collection. A backup contains notes and timing data, not the recording. Show this distinction beside export and explain that clearing browser storage removes saved bookmarks unless backed up.
+
 ## Validation plan
 Ask eight learners to create three phrase loops each and practice for ten minutes. Proceed if at least six set up their first usable loop within two minutes without help, and at least six choose the prototype over their usual player for a second session.
 
