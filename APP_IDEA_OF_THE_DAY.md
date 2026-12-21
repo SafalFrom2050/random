@@ -42,7 +42,19 @@ Keep the source file in memory only for the open session. Store bookmark IDs, fi
 Export a versioned JSON bookmark backup. Validate times and settings on restore and import into a separate collection. A backup contains notes and timing data, not the recording. Show this distinction beside export and explain that clearing browser storage removes saved bookmarks unless backed up.
 
 ## Validation plan
-Ask eight learners to create three phrase loops each and practice for ten minutes. Proceed if at least six set up their first usable loop within two minutes without help, and at least six choose the prototype over their usual player for a second session.
+Recruit eight intermediate learners who already use audio for practice. Give each a short permitted sample recording, then let them try one of their own supported files.
+
+| Check | Method | Pass criterion |
+| --- | --- | --- |
+| Setup effort | Create and preview the first phrase | At least six learners finish within two minutes without help |
+| Boundary control | Set three selections per learner | At least 22 of 24 selections contain the intended phrase without cutting off its beginning or end |
+| Playback timing | Test known tone segments with silent gaps across two desktop browsers | Start, end, and gap durations stay within 100 ms of the requested values in foreground playback |
+| Interruption | Pause in a gap, edit a boundary, hide the page, and resume | No overlapping audio; count and restart behavior match the stated rules in every case |
+| Recovery | Export bookmarks, clear a test collection, restore, and reconnect the source | Every bookmark, note, and setting survives; source preview is required |
+
+After ten minutes of practice, invite all eight learners back for a second session within a week. Continue if at least six choose Echo Gap over their usual player and can resume a saved phrase in under one minute. Record task outcomes and voluntary feedback without collecting their recordings.
+
+If setup misses the target, simplify boundary selection before adding playback speeds. If timing or interruption checks fail, fix the playback state machine before extending file support. Preference and repeat use validate convenience, not language-learning effectiveness.
 
 ## Biggest risk
 Setting phrase boundaries may demand more effort than the repetition saves. Prioritize fast adjustment and immediate preview. The app should help learners repeat audio they choose; it should not claim to assess pronunciation or prove learning gains.
