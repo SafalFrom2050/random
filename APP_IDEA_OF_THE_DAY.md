@@ -42,7 +42,20 @@ Set a pilot limit of 120 frames and a 100 MB stored-image budget per project. Di
 Export JPEGs named frame-0001.jpg onward from a frozen sequence snapshot. Include dimensions, chosen playback rate, and the original stable frame IDs in the manifest. Check file counts before offering the ZIP. Treat this ZIP as an export; also support project restore from the app's own manifest and images after validating dimensions, IDs, and order. Restore into a new project, and explain that browser storage can be cleared before users rely on it as their only copy.
 
 ## Validation plan
-Ask six beginners to create a 24-frame object movement sequence. Continue if at least five finish without facilitator help, can identify and replace an intentionally misaligned frame, and successfully import the exported sequence into their chosen editor.
+Run six beginner sessions on the supported tablet/browser combination with a fixed camera stand. Each participant builds a 24-frame sequence, replaces a misaligned shot, reorders two frames, and previews the result.
+
+| Check | Method | Pass criterion |
+| --- | --- | --- |
+| First project | Observe setup through the first five saved frames | At least five participants complete it within five minutes without help |
+| Alignment | Capture a stationary grid in both supported orientations | Preview, overlay, and saved image use the same crop and orientation |
+| Overlay isolation | Inspect exported frames with opacity set to 100% during capture | No overlay or guide pixels appear in output |
+| Capture integrity | Rapidly tap capture, interrupt a countdown, and simulate a save failure | No queued duplicate frames, lost saved frames, or false success state |
+| Editing | Replace one frame and undo, then reorder two frames | Images and order match the expected sequence after reopening |
+| Export and restore | Export all 24 frames, restore the ZIP, and import into an editor | Frame count, order, dimensions, and content match exactly |
+
+At least five participants must finish the full workflow and choose to make another short sequence. Observe whether the overlay helps them notice misalignment before capture; record task outcomes and voluntary feedback without collecting their photographs.
+
+If the alignment or integrity checks fail, fix capture consistency before adding device support. If setup is slow, simplify project settings and repeat the beginner task. Broaden support only after repeating the technical checks on each additional device/browser combination.
 
 ## Biggest risk
 A helpful overlay cannot compensate for an unstable camera or shifting focus and exposure. Show a test capture before starting and let users judge its consistency. Evaluate the workflow with a fixed camera support; avoid promising that every browser exposes manual camera controls.
