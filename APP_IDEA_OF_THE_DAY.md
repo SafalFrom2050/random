@@ -34,6 +34,13 @@ Selecting a frame for replacement shows its immediate predecessor as the overlay
 ## Build approach
 Build a web app for one tested tablet/browser combination first. Use a camera preview, a canvas overlay, and a local project database. Request camera access only when the user opens capture mode. Save a captured frame before allowing the next capture. Keep automatic object tracking, audio, cloud accounts, generated frames, and direct video encoding outside the MVP.
 
+## Media storage and export design
+Store projects, stable frame IDs, image blobs, and sequence order separately. Capture at a fixed project output size chosen during the test frame; support one landscape and one portrait preset initially. Changing the capture camera requires a new alignment check, and changing output dimensions starts a new project.
+
+Set a pilot limit of 120 frames and a 100 MB stored-image budget per project. Display usage and block a capture that would exceed the limit without deleting existing frames. Commit a new image and its sequence reference in one database transaction. If saving fails, keep the preview available for retry and show that the frame has not been added.
+
+Export JPEGs named frame-0001.jpg onward from a frozen sequence snapshot. Include dimensions, chosen playback rate, and the original stable frame IDs in the manifest. Check file counts before offering the ZIP. Treat this ZIP as an export; also support project restore from the app's own manifest and images after validating dimensions, IDs, and order. Restore into a new project, and explain that browser storage can be cleared before users rely on it as their only copy.
+
 ## Validation plan
 Ask six beginners to create a 24-frame object movement sequence. Continue if at least five finish without facilitator help, can identify and replace an intentionally misaligned frame, and successfully import the exported sequence into their chosen editor.
 
