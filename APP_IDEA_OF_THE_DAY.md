@@ -24,6 +24,13 @@ Small camera bumps and inconsistent object movement are hard to notice while sho
 - Local sequence preview at 6, 12, or 24 frames per second.
 - ZIP export containing ordered JPEG frames and a JSON manifest.
 
+## Capture and editing rules
+Align the live preview, overlay, and saved frame to the same orientation and aspect ratio. Show the final capture crop in the preview. Mirroring must apply consistently to preview and output, with an explicit setting rather than an unexplained difference.
+
+Use a capture lock while a frame is being saved; repeated taps must not queue extra captures. A countdown can be canceled and must stop when the page is hidden. When the camera is interrupted, return paused and require a fresh test preview before resuming.
+
+Selecting a frame for replacement shows its immediate predecessor as the overlay reference and labels the action "Replace frame" prominently. Preserve the replaced image until undo expires or the project is closed with confirmation. Reordering changes the sequence order, not the underlying frame IDs. Overlay opacity and guides are viewing aids and must never appear in saved photographs.
+
 ## Build approach
 Build a web app for one tested tablet/browser combination first. Use a camera preview, a canvas overlay, and a local project database. Request camera access only when the user opens capture mode. Save a captured frame before allowing the next capture. Keep automatic object tracking, audio, cloud accounts, generated frames, and direct video encoding outside the MVP.
 
