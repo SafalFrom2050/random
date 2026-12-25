@@ -24,6 +24,15 @@ A folder of screens shows appearance but leaves reviewers guessing what happens 
 - A preview mode that hides editing controls.
 - A downloadable walkthrough plus an editable project backup.
 
+## Hotspot and navigation rules
+Require a meaningful hotspot label and a valid destination, or an explicit Back action. Reject overlapping hotspots so a tap cannot have two possible outcomes. Offer a list-based editor for adjusting position and size without dragging, and show the selected region in the canvas.
+
+Keep the screenshot's aspect ratio in the player and apply the same letterboxing transform to the image and hotspot hit areas. Ignore taps outside the image. Give keyboard users a visible focus ring and accessible hotspot labels; the screenshot itself remains a visual mockup rather than a substitute for a fully accessible interface.
+
+A destination link pushes the current screen onto a prototype-specific back stack. Back pops that stack; when empty, it is disabled. Restart returns to the chosen start screen and clears history. Do not rely on browser Back for prototype navigation. Deleting a referenced screen marks its links unresolved and blocks walkthrough export until they are fixed.
+
+A tap outside a hotspot stays on the current screen. Provide an optional "Show clickable areas" hint, disabled at the beginning of a task. Reviewers can request it, but the facilitator records that task as assisted.
+
 ## Build approach
 Build a desktop web editor with an image canvas and a separate prototype player. Store hotspot coordinates as fractions of image dimensions so links follow the image when scaled. Keep projects on the device and provide export from the start. Support up to 20 screens in the pilot. Forms, scrolling screens, animations, external links, accounts, and analytics are outside the MVP.
 
