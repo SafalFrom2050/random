@@ -1,63 +1,47 @@
-# App Idea of the Day: Tap Trail
-Date: 2026-12-26 (Japan)
+# App Idea of the Day: Sprite Parcel
+Date: 2026-12-27 (Japan)
 
 ## Concept
-A lightweight prototype maker that connects app screenshots with clickable regions, letting a developer test a navigation flow before building every screen.
+A local sprite-sheet builder that arranges individual PNG sprites into a uniform grid and exports an atlas PNG with a simple JSON coordinate map.
 
 ## Target users
-Solo mobile developers and small teams who have screen mockups or screenshots but need a quick way to review a specific journey with another person.
+Solo developers making small 2D games who need a predictable sprite atlas without opening a full graphics editor or configuring an asset pipeline.
 
 ## Problem
-A folder of screens shows appearance but leaves reviewers guessing what happens after each tap. Creating a full interactive prototype can be disproportionate when the immediate question is simply whether someone can find a setting, finish onboarding, or return to the previous screen.
+Manually placing sprites and writing rectangle coordinates is tedious. A renamed file, inconsistent padding, or accidental image scaling can leave the game's sprite lookup pointing at the wrong pixels. Small projects often need a transparent, understandable export rather than sophisticated packing.
 
 ## Core workflow
-1. Import a small set of screen images and name each screen.
-2. Draw a clickable region over a visible control and connect it to another screen.
-3. Choose a starting screen and preview the journey.
-4. Ask a reviewer to complete a task using the prototype.
-5. Export a self-contained walkthrough and revise confusing connections.
+1. Select PNG sprites and review their names, dimensions, and transparency.
+2. Assign unique sprite names and choose cell padding and a column count.
+3. Inspect the atlas preview and each sprite's bounding rectangle.
+4. Resolve size or naming issues, then export the atlas PNG and JSON map together.
+5. Import the pair into a game and use the map to select sprite regions.
 
 ## MVP features
-- PNG and JPEG screen import with a screen list.
-- Rectangular hotspots with names and destination screens.
-- A start screen, fixed navigation links, and an explicit back action.
-- A preview mode that hides editing controls.
-- A downloadable walkthrough plus an editable project backup.
+- Up to 64 PNG sprites in a session.
+- A uniform grid whose cell size fits the largest input.
+- Reorder controls, duplicate-name checks, and transparent padding.
+- An atlas preview with an optional grid and named sprite selection.
+- ZIP download containing atlas.png, atlas.json, and a short format guide.
 
-## Hotspot and navigation rules
-Require a meaningful hotspot label and a valid destination, or an explicit Back action. Reject overlapping hotspots so a tap cannot have two possible outcomes. Offer a list-based editor for adjusting position and size without dragging, and show the selected region in the canvas.
+## Packing and format rules
+Preserve each sprite's native dimensions and place it at the top-left of its cell's inner area. Do not trim transparent edges, rotate, rescale, or fill unused space. Make these choices visible before export.
 
-Keep the screenshot's aspect ratio in the player and apply the same letterboxing transform to the image and hotspot hit areas. Ignore taps outside the image. Give keyboard users a visible focus ring and accessible hotspot labels; the screenshot itself remains a visual mockup rather than a substitute for a fully accessible interface.
+Store explicit sequence order rather than sorting by filenames on every render. Reordering changes coordinates and regenerates both outputs from the same snapshot. Require unique, nonempty export names; never silently overwrite a repeated name.
 
-A destination link pushes the current screen onto a prototype-specific back stack. Back pops that stack; when empty, it is disabled. Restart returns to the chosen start screen and clears history. Do not rely on browser Back for prototype navigation. Deleting a referenced screen marks its links unresolved and blocks walkthrough export until they are fixed.
-
-A tap outside a hotspot stays on the current screen. Provide an optional "Show clickable areas" hint, disabled at the beginning of a task. Reviewers can request it, but the facilitator records that task as assisted.
+Define x and y from the atlas's top-left corner, in integer pixels. Each sprite rectangle uses its original width and height and excludes padding. Include the atlas dimensions, format version, and sprite names in JSON. State that the format is a plain rectangle map; engine-specific importers are outside the first release.
 
 ## Build approach
-Build a desktop web editor with an image canvas and a separate prototype player. Store hotspot coordinates as fractions of image dimensions so links follow the image when scaled. Keep projects on the device and provide export from the start. Support up to 20 screens in the pilot. Forms, scrolling screens, animations, external links, accounts, and analytics are outside the MVP.
+Build a desktop web app that decodes local files and draws them onto a transparent canvas without uploading them. Keep editing metadata separate from source images. Bound the output to 4096 by 4096 pixels and the total decoded input to 16 million pixels; reject an oversized plan with a clear explanation before allocating the output canvas.
 
-## Storage and portable export
-Use stable IDs for projects, screens, and hotspots; filenames are labels rather than identity. Store image blobs separately from navigation records. Save image import and its screen record together, and preserve the previous project state if validation or storage fails.
-
-Set a 5 MB limit per source image and a 50 MB project budget. Display dimensions and usage before import. Keep the supplied images unchanged in the project, with any resized thumbnails stored separately. Explain that a walkthrough includes the visible screenshot content; offer a full-screen preview checklist before export so the author can inspect it.
-
-Generate a single HTML walkthrough containing embedded images, escaped labels, navigation data, and the small player. It should require no network requests and contain no editor controls or activity tracking. Export an editable ZIP backup separately, with a versioned manifest and source images. Validate dimensions, IDs, coordinates, and references before restoring a backup into a new project.
+Calculate the layout first, then render the atlas and coordinate map from that immutable layout. Disable export while files are still decoding or have errors. Keep source files unchanged and treat the ZIP as generated output. Sessions stay in memory, so explain that closing the page discards the working arrangement. Automatic tight packing, animation playback, edge extrusion, engine integrations, and cloud storage are outside the MVP.
 
 ## Validation plan
-Recruit six mobile developers and six independent reviewers. Each developer builds the same five-screen journey from provided images; each reviewer then performs two navigation tasks on one completed prototype.
+Use fixture sprites with different dimensions, transparent borders, identical filenames, one-pixel marks, and non-Latin names. Check that every exported rectangle selects exactly the corresponding source pixels, no rectangles overlap, and all padding remains transparent. Verify deterministic output layout for the same ordered inputs and settings.
 
-| Check | Method | Pass criterion |
-| --- | --- | --- |
-| Authoring effort | Time import, hotspot creation, and first preview | At least five developers finish within ten minutes without facilitator help |
-| Discoverability | Ask reviewers to find two specified destinations | At least ten of twelve tasks finish without hints |
-| Geometry | Test landscape and portrait images at three display widths | Every hotspot remains aligned; letterboxed margins activate nothing |
-| History | Visit the same screen twice through different paths, then use Back and Restart | Correct path is restored and Restart clears the stack |
-| Invalid links | Remove a referenced screen and attempt export | Every unresolved link is identified and walkthrough export is blocked |
-| Portability | Open exported HTML offline in two desktop browsers and restore the project ZIP | All screens, images, hotspot labels, destinations, and back actions match |
+Ask six indie developers to build a 20-sprite atlas and use the JSON map in a small sample renderer. Continue if at least five complete import through a correct render within ten minutes without help and prefer the tool to their normal manual process. Require zero incorrect sprite rectangles across the fixture suite.
 
-Include keyboard-only authoring through the hotspot list and player navigation in the technical checks. Test overlapping regions, duplicate image filenames, and a failed image save; none may produce ambiguous taps or a partially imported screen.
-
-Collect timings, hint requests, and voluntary feedback without adding tracking to exported walkthroughs. If discoverability is poor, first determine whether the mockup or the prototype links caused the problem. If authoring is slow, simplify link creation before adding scrolling or transitions. Expand supported formats only after the portable export and geometry checks pass.
+Test a rejected oversized layout and a failed image decode: neither may export a partial atlas or discard other loaded sprites. If users struggle with the coordinate map, improve the format guide and sample renderer before adding engine-specific formats.
 
 ## Biggest risk
-A screenshot prototype can look more functional than it is and lead reviewers to blame missing behavior on the proposed app. Show a brief explanation of supported interactions before the task. Use findings to evaluate navigation discoverability, not performance, accessibility compliance, or whether a real form works.
+A simple grid can waste texture space or be mistaken for a production-ready packing pipeline. Show the calculated atlas size and unused area before export so developers can judge the tradeoff. Validate convenience for small assets first; do not promise optimal packing or freedom from texture-filtering artifacts in every engine.
