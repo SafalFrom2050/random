@@ -1,47 +1,34 @@
-# App Idea of the Day: Sprite Parcel
-Date: 2026-12-27 (Japan)
+# App Idea of the Day: Round Ribbon
+Date: 2026-12-29 (Japan)
 
 ## Concept
-A local sprite-sheet builder that arranges individual PNG sprites into a uniform grid and exports an atlas PNG with a simple JSON coordinate map.
+A shared, one-device score sheet for casual tabletop games that records each round, keeps running totals, and makes earlier score corrections visible to the whole table.
 
 ## Target users
-Solo developers making small 2D games who need a predictable sprite atlas without opening a full graphics editor or configuring an asset pipeline.
+Groups of two to eight friends playing games with manually assigned, additive round scores.
 
 ## Problem
-Manually placing sprites and writing rectangle coordinates is tedious. A renamed file, inconsistent padding, or accidental image scaling can leave the game's sprite lookup pointing at the wrong pixels. Small projects often need a transparent, understandable export rather than sophisticated packing.
+Paper scores are easy to misread, and a calculator shows the total without explaining how the group reached it. An accidental entry or a correction several rounds later can leave players debating which number is current.
 
 ## Core workflow
-1. Select PNG sprites and review their names, dimensions, and transparency.
-2. Assign unique sprite names and choose cell padding and a column count.
-3. Inspect the atlas preview and each sprite's bounding rectangle.
-4. Resolve size or naming issues, then export the atlas PNG and JSON map together.
-5. Import the pair into a game and use the map to select sprite regions.
+1. Start a session, enter player nicknames, and choose whether higher or lower totals rank first.
+2. Enter each player's score for a round.
+3. Review the entire round together before committing it.
+4. Check totals and round history between turns.
+5. Correct a mistaken entry or finish the session and export the score sheet.
 
 ## MVP features
-- Up to 64 PNG sprites in a session.
-- A uniform grid whose cell size fits the largest input.
-- Reorder controls, duplicate-name checks, and transparent padding.
-- An atlas preview with an optional grid and named sprite selection.
-- ZIP download containing atlas.png, atlas.json, and a short format guide.
-
-## Packing and format rules
-Preserve each sprite's native dimensions and place it at the top-left of its cell's inner area. Do not trim transparent edges, rotate, rescale, or fill unused space. Make these choices visible before export.
-
-Store explicit sequence order rather than sorting by filenames on every render. Reordering changes coordinates and regenerates both outputs from the same snapshot. Require unique, nonempty export names; never silently overwrite a repeated name.
-
-Define x and y from the atlas's top-left corner, in integer pixels. Each sprite rectangle uses its original width and height and excludes padding. Include the atlas dimensions, format version, and sprite names in JSON. State that the format is a plain rectangle map; engine-specific importers are outside the first release.
+- Two to eight players with a fixed roster for each session.
+- Signed whole-number round scores and automatic totals.
+- A round-review screen that catches unfilled entries.
+- A visible correction log with recalculated totals.
+- Offline session recovery and CSV export.
 
 ## Build approach
-Build a desktop web app that decodes local files and draws them onto a transparent canvas without uploading them. Keep editing metadata separate from source images. Bound the output to 4096 by 4096 pixels and the total decoded input to 16 million pixels; reject an oversized plan with a clear explanation before allocating the output canvas.
-
-Calculate the layout first, then render the atlas and coordinate map from that immutable layout. Disable export while files are still decoding or have errors. Keep source files unchanged and treat the ZIP as generated output. Sessions stay in memory, so explain that closing the page discards the working arrangement. Automatic tight packing, animation playback, edge extrusion, engine integrations, and cloud storage are outside the MVP.
+Build a mobile web app with setup, round entry, review, and a compact score table. Cache the app after its first load and store sessions locally. Keep drafts separate from committed rounds so closing a form cannot add a partial result. Use large touch controls, text labels, and a landscape table view. Game-specific rule engines, accounts, shared-device synchronization, payments, and public leaderboards are outside the MVP.
 
 ## Validation plan
-Use fixture sprites with different dimensions, transparent borders, identical filenames, one-pixel marks, and non-Latin names. Check that every exported rectangle selects exactly the corresponding source pixels, no rectangles overlap, and all padding remains transparent. Verify deterministic output layout for the same ordered inputs and settings.
-
-Ask six indie developers to build a 20-sprite atlas and use the JSON map in a small sample renderer. Continue if at least five complete import through a correct render within ten minutes without help and prefer the tool to their normal manual process. Require zero incorrect sprite rectangles across the fixture suite.
-
-Test a rejected oversized layout and a failed image decode: neither may export a partial atlas or discard other loaded sprites. If users struggle with the coordinate map, improve the format guide and sample renderer before adding engine-specific formats.
+Ask six groups to record a scripted five-round game, including negative scores and a late correction. Continue if at least five groups finish without facilitator help, enter a routine round in under 30 seconds, and choose to use the prototype in a second game. Require every total to match a separately calculated reference sheet.
 
 ## Biggest risk
-A simple grid can waste texture space or be mistaken for a production-ready packing pipeline. Show the calculated atlas size and unused area before export so developers can judge the tradeoff. Validate convenience for small assets first; do not promise optimal packing or freedom from texture-filtering artifacts in every engine.
+Flexible score entry can be mistaken for automatic rule enforcement. Make the session's ranking direction visible and explain that players supply the scores. The app adds the entered values; it does not decide whether those values follow a game's rules.
