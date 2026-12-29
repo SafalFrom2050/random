@@ -41,6 +41,13 @@ Save the attempt draft as the learner types, with a visible saved indicator. Com
 
 Editing a card during an active retry requires saving or discarding that retry first. Keep completed attempts until the learner deliberately deletes the card and its history, with a confirmation showing what will be removed.
 
+## Backup, export, and scope
+Export a versioned JSON backup containing cards, revisions, drafts, attempts, ratings, and next-review dates. Validate IDs, revision references, and date formats before restoring into a separate notebook. Do not merge cards merely because their titles match.
+
+Offer a readable Markdown export with a preview of whether corrections and attempt history are included. Escape content appropriately so ordinary study text cannot become active markup in the app's preview. Backups include all corrections, regardless of what is currently hidden in the review screen.
+
+Explain that local browser storage can be cleared and that downloaded backups need to be kept by the learner. Keep the pilot on one device per learner. Defer notifications until manual review sessions prove useful; the initial due list requires opening the app.
+
 ## Validation plan
 Ask eight adult learners to add five missed questions and retry them over two weeks. Continue if at least six complete three retry sessions and choose it over their existing error notebook. Observe whether they can record an attempt without accidentally displaying the correction.
 
