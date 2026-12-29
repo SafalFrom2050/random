@@ -49,7 +49,20 @@ Offer a readable Markdown export with a preview of whether corrections and attem
 Explain that local browser storage can be cleared and that downloaded backups need to be kept by the learner. Keep the pilot on one device per learner. Defer notifications until manual review sessions prove useful; the initial due list requires opening the app.
 
 ## Validation plan
-Ask eight adult learners to add five missed questions and retry them over two weeks. Continue if at least six complete three retry sessions and choose it over their existing error notebook. Observe whether they can record an attempt without accidentally displaying the correction.
+Recruit eight adult learners with existing error notebooks. In an observed setup, each adds five of their own missed questions, then completes one retry with an attempt and one review without an attempt.
+
+| Check | Method | Pass criterion |
+| --- | --- | --- |
+| Capture effort | Time question and correction entry from prepared text | At least six learners create a card within 90 seconds without help |
+| Correction visibility | Inspect due list, search, navigation, and a resumed draft | No correction appears before an explicit Reveal action |
+| Outcome clarity | Compare attempted and skipped retries in history | All eight learners distinguish a review without attempt from a self-rated solution |
+| Revision history | Edit a correction after a completed retry | The old attempt still points to the revision used at the time |
+| Recovery | Interrupt typing, reopen offline, and simulate a failed completion save | Saved text survives and no retry is falsely completed |
+| Backup fidelity | Restore a prepared notebook on another browser | Cards, revisions, drafts, attempts, ratings, and calendar dates match |
+
+Run a two-week pilot. Continue if at least six learners complete three retry sessions and choose Retry Notebook over their existing notebook. Count sessions and voluntary feedback; participants can keep their study content private.
+
+If capture is slow, reduce required fields before adding rich media. If users mainly reveal without attempting, interview them about friction and question suitability rather than treating that behavior as failure. Recheck correction visibility and recovery before expanding beyond the pilot.
 
 ## Biggest risk
 Self-assessment can overstate understanding, and reminders alone do not demonstrate learning. Preserve the learner's actual attempt alongside their rating and encourage comparison with their own correction. Evaluate the product's usefulness and review behavior without claiming that it improves exam scores.
