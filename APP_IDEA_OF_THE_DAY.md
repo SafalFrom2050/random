@@ -34,6 +34,13 @@ Do not show correction snippets in the due list, search results, or attempt-scre
 ## Build approach
 Build a mobile-friendly web app with capture, due-list, attempt, and history views. Cache it after the first load and store cards and attempts in a local database. Keep question content and correction content separate in the view model. Start with plain text; images, automatic grading, generated questions, accounts, cloud sync, and predictive learning schedules are outside the MVP.
 
+## Storage and interruption recovery
+Use stable IDs for notebooks, cards, content revisions, and attempts. An attempt references the revision containing its question and correction for that session, so later card edits do not rewrite what the learner originally reviewed.
+
+Save the attempt draft as the learner types, with a visible saved indicator. Commit revealing the correction and the current attempt snapshot together; a failed save must leave the app in a recoverable state without falsely marking a retry complete. Reopening an unfinished session returns to the question-only view.
+
+Editing a card during an active retry requires saving or discarding that retry first. Keep completed attempts until the learner deliberately deletes the card and its history, with a confirmation showing what will be removed.
+
 ## Validation plan
 Ask eight adult learners to add five missed questions and retry them over two weeks. Continue if at least six complete three retry sessions and choose it over their existing error notebook. Observe whether they can record an attempt without accidentally displaying the correction.
 
