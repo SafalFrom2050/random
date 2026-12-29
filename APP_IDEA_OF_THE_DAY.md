@@ -24,6 +24,13 @@ Rereading a correction can feel familiar without showing whether the learner can
 - Manual next-review dates and a visible attempt history.
 - Local storage and downloadable backups.
 
+## Review workflow and boundaries
+Treat each retry as a draft until the learner explicitly finishes or reveals the correction. Revealing without an attempt is allowed, but record the result as "Reviewed without attempt" rather than successful practice. Once revealed, keep the saved attempt text unchanged; later reflections go into a separate note.
+
+Offer four self-assessments: solved independently, partly solved, not solved, and unsure. Never infer one from time spent or text length. Let users leave the next date unset, with those cards listed separately from due cards. Use the learner's local calendar date for due status, and show overdue items without automatically assigning failure.
+
+Do not show correction snippets in the due list, search results, or attempt-screen navigation. Topic and question title remain visible. A clear Reveal action makes the change deliberate.
+
 ## Build approach
 Build a mobile-friendly web app with capture, due-list, attempt, and history views. Cache it after the first load and store cards and attempts in a local database. Keep question content and correction content separate in the view model. Start with plain text; images, automatic grading, generated questions, accounts, cloud sync, and predictive learning schedules are outside the MVP.
 
