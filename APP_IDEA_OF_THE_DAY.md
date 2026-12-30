@@ -42,7 +42,20 @@ Before departure, allow changes to the start time. During the outing, let users 
 Persist each progress action and resulting plan revision together. Offer undo for the latest action and distinguish an unsaved draft from a saved plan. Export a readable text itinerary with the entered estimates and unresolved conflicts, plus a versioned JSON backup. Validate IDs, dates, and references on restore into a new plan. Local storage is not synchronization or a substitute for a backup.
 
 ## Validation plan
-Ask eight people to plan a five-stop outing with a prepared set of time windows and travel estimates. Continue if at least six find a deliberately infeasible stop without help and revise the plan within three minutes. Invite them to try a real outing and assess whether the timeline helps them make a decision when delayed.
+Prepare a five-stop scenario with early arrival, a closing-time overrun, a missing travel estimate, and a latest-finish conflict. Verify its expected timeline independently.
+
+| Check | Method | Pass criterion |
+| --- | --- | --- |
+| Conflict comprehension | Eight participants inspect the prepared plan | At least six identify the infeasible stop and explain why without help |
+| Revision effort | Ask participants to make the plan feasible | At least six finish within three minutes without changing supplied opening windows |
+| Boundary arithmetic | Test exact closing, one-minute overrun, zero travel, and waiting | Every calculated block and conflict matches the reference |
+| Reordering | Move a stop between two others | Every changed travel pair becomes unresolved; unaffected pairs retain estimates |
+| Progress | Finish early, finish late, skip a stop, and undo | Completed records remain intact and remaining blocks recalculate correctly |
+| Recovery | Reopen offline and restore an exported test plan | Constraints, estimates, actual times, and unresolved legs match |
+
+Invite the eight participants to use the prototype for one real outing with at least three stops. Continue if at least six use it again voluntarily and can describe a concrete decision it helped them make, such as postponing a stop or allowing more travel time. Collect task outcomes and voluntary feedback; participants can keep destinations and notes private.
+
+If conflict explanations are misunderstood, revise wording and the timeline before adding live data. If travel re-entry is too burdensome, test a simpler fixed-order planner before pursuing route suggestions. Do not use observed finish times as proof of reliable predictions.
 
 ## Biggest risk
 Precise-looking blocks may make rough estimates feel reliable. Label travel and task durations as estimates, show the buffer explicitly, and explain each conflict in plain language. The app evaluates supplied inputs; it does not verify opening hours or promise that an outing will finish on time.
