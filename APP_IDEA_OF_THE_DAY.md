@@ -24,6 +24,13 @@ A simple checklist does not show that a stop will close before the user reaches 
 - Reorder controls and recalculation from actual completion times.
 - Local saved plans and readable plan export.
 
+## Scheduling rules
+Require positive whole-minute task durations and nonnegative whole-minute travel and buffer values. All entered times belong to the chosen local date; reject a window that crosses midnight rather than silently interpreting it as the following day.
+
+For each stop, calculate arrival after the previous departure plus its travel leg and buffer. If arrival precedes opening, add a visible waiting block. A stop fits only when its entire estimated task duration ends no later than closing. Show the size of any overrun and continue calculating later stops so the effect remains visible. Mark missing travel estimates as unresolved rather than assuming zero.
+
+Reordering invalidates travel legs whose endpoints change. Keep unaffected legs and require new estimates for changed pairs before declaring the plan checked. Support keyboard-accessible move controls alongside dragging. Never silently drop a stop or change a user's opening interval to make a schedule fit.
+
 ## Build approach
 Build a mobile web app with a compact stop list and a timeline view. Use deterministic calculations over user-entered times and keep plans on the device. Cache the app after its first load. Start with one local calendar day and one opening interval per stop. Live business hours, maps, route optimization, bookings, calendar sync, and accounts are outside the MVP.
 
