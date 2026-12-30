@@ -34,6 +34,13 @@ Reordering invalidates travel legs whose endpoints change. Keep unaffected legs 
 ## Build approach
 Build a mobile web app with a compact stop list and a timeline view. Use deterministic calculations over user-entered times and keep plans on the device. Cache the app after its first load. Start with one local calendar day and one opening interval per stop. Live business hours, maps, route optimization, bookings, calendar sync, and accounts are outside the MVP.
 
+## Progress and data design
+Store plans, stops, and travel legs under stable IDs, with each leg keyed to its two endpoints or the starting point. Keep entered constraints separate from calculated blocks so a recalculation cannot overwrite opening times or estimates.
+
+Before departure, allow changes to the start time. During the outing, let users mark a stop skipped or enter its actual completion time. Preserve completed stops and their actual times, then recalculate the remaining sequence from that point. A skipped stop changes the next travel endpoints and requires a new leg estimate. Earlier-than-planned completion may move later blocks earlier, but their opening windows still apply.
+
+Persist each progress action and resulting plan revision together. Offer undo for the latest action and distinguish an unsaved draft from a saved plan. Export a readable text itinerary with the entered estimates and unresolved conflicts, plus a versioned JSON backup. Validate IDs, dates, and references on restore into a new plan. Local storage is not synchronization or a substitute for a backup.
+
 ## Validation plan
 Ask eight people to plan a five-stop outing with a prepared set of time windows and travel estimates. Continue if at least six find a deliberately infeasible stop without help and revise the plan within three minutes. Invite them to try a real outing and assess whether the timeline helps them make a decision when delayed.
 
