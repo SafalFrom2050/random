@@ -1,61 +1,52 @@
-# App Idea of the Day: Errand Blocks
-Date: 2026-12-31 (Japan)
+# App Idea of the Day: Cluster Desk
+Date: 2027-01-01 (Japan)
 
 ## Concept
-A small day planner that places errands on a timeline and highlights when a chosen sequence no longer fits the opening windows, task durations, and travel estimates entered by the user.
+A small, local workspace for grouping text observations into themes while preserving the source reference of every note. It helps a researcher move from a pile of observations to a reviewable theme board.
 
 ## Target users
-People trying to complete three to eight local errands in a limited part of the day, especially when one stop has a narrow collection or service window.
+Solo product designers, developers, and small teams reviewing a modest set of interview or usability-test notes together on one screen.
 
 ## Problem
-A simple checklist does not show that a stop will close before the user reaches it. A calendar can hold appointments but makes it cumbersome to repeatedly move a chain of short tasks and travel buffers as plans change.
+Sticky-note boards make themes visible, but copied observations can lose their connection to the original session. A polished summary may also hide ungrouped notes or imply that a theme has more independent support than it actually does.
 
 ## Core workflow
-1. Choose a date, starting time, and latest finish time.
-2. Add errands with an expected duration and an optional opening interval.
-3. Arrange the stops and enter travel time for each leg.
-4. Inspect the timeline for waiting, closing-time conflicts, and finish-time overrun.
-5. During the outing, record actual progress and recalculate the remaining plan.
+1. Paste observations as separate cards and assign source labels such as Session A.
+2. Create a few provisional themes and move cards into them.
+3. Inspect each theme's observations and source labels, renaming or splitting it as needed.
+4. Review the ungrouped pile and deliberately mark notes that remain unresolved.
+5. Export a readable theme report and an editable project backup.
 
 ## MVP features
-- A single-day timeline for up to eight errands.
-- Manual task durations, travel legs, and optional opening intervals.
-- Explicit waiting blocks and conflict explanations.
-- Reorder controls and recalculation from actual completion times.
-- Local saved plans and readable plan export.
+- Up to 100 plain-text observation cards with stable IDs and source references.
+- Named themes and a permanent ungrouped area.
+- Dragging plus keyboard-accessible move controls.
+- Counts of cards and distinct source labels per theme.
+- Markdown report export and versioned JSON backup.
 
-## Scheduling rules
-Require positive whole-minute task durations and nonnegative whole-minute travel and buffer values. All entered times belong to the chosen local date; reject a window that crosses midnight rather than silently interpreting it as the following day.
+## Grouping rules
+A card belongs to one theme or the ungrouped area. Moving it changes membership without copying the observation. If a note contains two ideas, let the researcher split it into two new cards that retain a link to the original; keep the original in a separate superseded list that is excluded from active theme counts.
 
-For each stop, calculate arrival after the previous departure plus its travel leg and buffer. If arrival precedes opening, add a visible waiting block. A stop fits only when its entire estimated task duration ends no later than closing. Show the size of any overrun and continue calculating later stops so the effect remains visible. Mark missing travel estimates as unresolved rather than assuming zero.
+Theme names are interpretations supplied by the researcher. Keep them visibly separate from observation text. Renaming or deleting a theme never edits or deletes its cards; deleting returns them to ungrouped. Allow an optional theme explanation, but keep the supporting cards accessible.
 
-Reordering invalidates travel legs whose endpoints change. Keep unaffected legs and require new estimates for changed pairs before declaring the plan checked. Support keyboard-accessible move controls alongside dragging. Never silently drop a stop or change a user's opening interval to make a schedule fit.
+Count distinct source labels exactly as entered after the user confirms label normalization. Do not treat card counts as participant counts or percentages. Show notes with missing source labels explicitly. A source reference is a manual pointer, not verification of what a participant said.
 
 ## Build approach
-Build a mobile web app with a compact stop list and a timeline view. Use deterministic calculations over user-entered times and keep plans on the device. Cache the app after its first load. Start with one local calendar day and one opening interval per stop. Live business hours, maps, route optimization, bookings, calendar sync, and accounts are outside the MVP.
+Build a desktop web app with a card list, theme columns, and a source-detail panel. Render text as text and keep the original pasted content alongside any edited wording. Store projects, cards, source labels, and membership changes in a local database under stable IDs. Save each move or split atomically and provide undo.
 
-## Progress and data design
-Store plans, stops, and travel legs under stable IDs, with each leg keyed to its two endpoints or the starting point. Keep entered constraints separate from calculated blocks so a recalculation cannot overwrite opening times or estimates.
+The initial version supports manual paste and editing, with no audio, recordings, file attachments, automated clustering, generated summaries, multi-user editing, or cloud accounts. Keep imported content on the device. A single-screen workflow is sufficient to test whether the grouping interaction is useful.
 
-Before departure, allow changes to the start time. During the outing, let users mark a stop skipped or enter its actual completion time. Preserve completed stops and their actual times, then recalculate the remaining sequence from that point. A skipped stop changes the next travel endpoints and requires a new leg estimate. Earlier-than-planned completion may move later blocks earlier, but their opening windows still apply.
+## Export and recovery
+Generate a Markdown report listing each theme, its explanation, card IDs, source references, and observations. Include unresolved notes and disclose any missing source labels. Offer a preview so the researcher can inspect the content before sharing it.
 
-Persist each progress action and resulting plan revision together. Offer undo for the latest action and distinguish an unsaved draft from a saved plan. Export a readable text itinerary with the entered estimates and unresolved conflicts, plus a versioned JSON backup. Validate IDs, dates, and references on restore into a new plan. Local storage is not synchronization or a substitute for a backup.
+A JSON backup preserves original text, edits, splits, source labels, and theme membership. Validate references and schema version before restoring into a new project. Explain that browser storage can be cleared and that a report alone is not an editable backup.
 
 ## Validation plan
-Prepare a five-stop scenario with early arrival, a closing-time overrun, a missing travel estimate, and a latest-finish conflict. Verify its expected timeline independently.
+Ask six researchers to group the same 30 prepared observations from five fictional sessions, including repeated wording from different sources, two mixed-idea notes, and three notes without source labels.
 
-| Check | Method | Pass criterion |
-| --- | --- | --- |
-| Conflict comprehension | Eight participants inspect the prepared plan | At least six identify the infeasible stop and explain why without help |
-| Revision effort | Ask participants to make the plan feasible | At least six finish within three minutes without changing supplied opening windows |
-| Boundary arithmetic | Test exact closing, one-minute overrun, zero travel, and waiting | Every calculated block and conflict matches the reference |
-| Reordering | Move a stop between two others | Every changed travel pair becomes unresolved; unaffected pairs retain estimates |
-| Progress | Finish early, finish late, skip a stop, and undo | Completed records remain intact and remaining blocks recalculate correctly |
-| Recovery | Reopen offline and restore an exported test plan | Constraints, estimates, actual times, and unresolved legs match |
+Proceed if at least five finish within fifteen minutes without help, can trace five sampled cards to their sources, and find all three missing-source notes before export. Verify that moving, splitting, undoing, and deleting a theme never loses an active observation or inflates the distinct-source count.
 
-Invite the eight participants to use the prototype for one real outing with at least three stops. Continue if at least six use it again voluntarily and can describe a concrete decision it helped them make, such as postponing a stop or allowing more travel time. Collect task outcomes and voluntary feedback; participants can keep destinations and notes private.
-
-If conflict explanations are misunderstood, revise wording and the timeline before adding live data. If travel re-entry is too burdensome, test a simpler fixed-order planner before pursuing route suggestions. Do not use observed finish times as proof of reliable predictions.
+Restore an exported project in another browser and compare card IDs, original text, split links, and theme membership exactly. Invite participants to use it for one small real synthesis task, keeping their content private, and continue if at least four choose it over their existing method. If source tracing fails, fix card detail and export clarity before adding automation.
 
 ## Biggest risk
-Precise-looking blocks may make rough estimates feel reliable. Label travel and task durations as estimates, show the buffer explicitly, and explain each conflict in plain language. The app evaluates supplied inputs; it does not verify opening hours or promise that an outing will finish on time.
+A tidy board may make an interpretation look more representative than the underlying notes justify. Keep source diversity, unresolved observations, and original wording visible. The tool organizes evidence; the researcher remains responsible for interpreting it and deciding whether the sample supports a claim.
