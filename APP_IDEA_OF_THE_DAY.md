@@ -1,52 +1,54 @@
-# App Idea of the Day: Cluster Desk
-Date: 2027-01-01 (Japan)
+# App Idea of the Day: Steep Compare
+Date: 2027-01-02 (Japan)
 
 ## Concept
-A small, local workspace for grouping text observations into themes while preserving the source reference of every note. It helps a researcher move from a pile of observations to a reviewable theme board.
+A personal tea-brewing notebook that compares two trials side by side, showing which recorded settings changed and which cup the drinker preferred.
 
 ## Target users
-Solo product designers, developers, and small teams reviewing a modest set of interview or usability-test notes together on one screen.
+Home tea enthusiasts who experiment with the same tea but struggle to remember whether a different amount, water temperature, or steeping time produced a cup they liked better.
 
 ## Problem
-Sticky-note boards make themes visible, but copied observations can lose their connection to the original session. A polished summary may also hide ungrouped notes or imply that a theme has more independent support than it actually does.
+A favorite brew is hard to repeat when its details are scattered across notes. Star ratings alone do not explain what changed, while a detailed tasting spreadsheet can turn a relaxing habit into data entry.
 
 ## Core workflow
-1. Paste observations as separate cards and assign source labels such as Session A.
-2. Create a few provisional themes and move cards into them.
-3. Inspect each theme's observations and source labels, renaming or splitting it as needed.
-4. Review the ungrouped pile and deliberately mark notes that remain unresolved.
-5. Export a readable theme report and an editable project backup.
+1. Create a tea entry with a name and optional batch or purchase note.
+2. Record a brew's leaf mass, water volume, temperature, steeping time, and infusion number.
+3. Duplicate that trial and adjust the settings for the next cup.
+4. Compare the trials, add short taste notes, and choose a preference or mark the result inconclusive.
+5. Save a preferred recipe as a starting point for another session.
 
 ## MVP features
-- Up to 100 plain-text observation cards with stable IDs and source references.
-- Named themes and a permanent ungrouped area.
-- Dragging plus keyboard-accessible move controls.
-- Counts of cards and distinct source labels per theme.
-- Markdown report export and versioned JSON backup.
+- Named teas and optional batch labels.
+- Brew trials with metric measurements and explicit unknown values.
+- Duplicate-and-adjust entry with a visible change summary.
+- Pairwise comparisons with free-text aroma, taste, and texture notes.
+- Local recipe storage, CSV export, and a JSON backup.
 
-## Grouping rules
-A card belongs to one theme or the ungrouped area. Moving it changes membership without copying the observation. If a note contains two ideas, let the researcher split it into two new cards that retain a link to the original; keep the original in a separate superseded list that is excluded from active theme counts.
+## Comparison rules
+Keep each saved trial under a stable ID. Duplicating creates a separate draft; it does not overwrite the earlier cup. Highlight every changed recorded field, including vessel and water notes, rather than assuming the user changed only one variable.
 
-Theme names are interpretations supplied by the researcher. Keep them visibly separate from observation text. Renaming or deleting a theme never edits or deletes its cards; deleting returns them to ungrouped. Allow an optional theme explanation, but keep the supporting cards accessible.
+Allow a comparison to record A preferred, B preferred, no preference, or inconclusive. Do not infer preference from a numerical rating or treat a missing answer as a tie. Keep the comparison result separate from each trial so one cup can appear in more than one comparison.
 
-Count distinct source labels exactly as entered after the user confirms label normalization. Do not treat card counts as participant counts or percentages. Show notes with missing source labels explicitly. A source reference is a manual pointer, not verification of what a participant said.
+A saved recipe is a snapshot of a trial's settings, with its source trial linked. Editing a later brew must not silently change that recipe. Let the user revise the recipe deliberately while retaining the original trial.
 
 ## Build approach
-Build a desktop web app with a card list, theme columns, and a source-detail panel. Render text as text and keep the original pasted content alongside any edited wording. Store projects, cards, source labels, and membership changes in a local database under stable IDs. Save each move or split atomically and provide undo.
+Build a mobile web app with a quick brew form, tea history, and a side-by-side comparison screen. Use a local database for teas, trials, recipes, and comparisons, and save drafts after changes. Start with grams, milliliters, degrees Celsius, and seconds; validate numeric fields and keep blank measurements unknown instead of inserting defaults.
 
-The initial version supports manual paste and editing, with no audio, recordings, file attachments, automated clustering, generated summaries, multi-user editing, or cloud accounts. Keep imported content on the device. A single-screen workflow is sufficient to test whether the grouping interaction is useful.
+Store entered measurements as decimal values with explicit units and avoid rounding the saved input. A difference between an unknown and a measured value should read "not comparable," not zero. Keep vessel and water descriptions as optional text. Cache the app after its first load; accounts, synchronization, automatic tea recognition, timers, recommendations, and health claims are outside the MVP.
 
 ## Export and recovery
-Generate a Markdown report listing each theme, its explanation, card IDs, source references, and observations. Include unresolved notes and disclose any missing source labels. Offer a preview so the researcher can inspect the content before sharing it.
+Export trials and comparisons as separate CSV files with stable IDs for cross-reference. A versioned JSON backup also includes recipes, drafts, and links between records. Validate references and measurement formats before restoring into a separate collection; do not merge teas merely because names match.
 
-A JSON backup preserves original text, edits, splits, source labels, and theme membership. Validate references and schema version before restoring into a new project. Explain that browser storage can be cleared and that a report alone is not an editable backup.
+Explain that local browser storage can be cleared and offer a backup after several sessions. The app stores notes and measurements, with no need for camera, microphone, or location access.
 
 ## Validation plan
-Ask six researchers to group the same 30 prepared observations from five fictional sessions, including repeated wording from different sources, two mixed-idea notes, and three notes without source labels.
+Recruit six home tea enthusiasts. In an observed task, each records two prepared trials, duplicates one, changes two settings, and creates a comparison with an inconclusive result.
 
-Proceed if at least five finish within fifteen minutes without help, can trace five sampled cards to their sources, and find all three missing-source notes before export. Verify that moving, splitting, undoing, and deleting a theme never loses an active observation or inflates the distinct-source count.
+Proceed if at least five enter a trial within one minute from prepared information, identify both changed settings without help, and later retrieve the exact settings of a saved recipe. Require every difference and missing-value label to match a separately prepared reference.
 
-Restore an exported project in another browser and compare card IDs, original text, split links, and theme membership exactly. Invite participants to use it for one small real synthesis task, keeping their content private, and continue if at least four choose it over their existing method. If source tracing fails, fix card detail and export clarity before adding automation.
+Test decimal measurements, unknown values, recipe snapshots, draft recovery, and restoring a backup in another browser. No comparison may point to a missing trial, and editing a copied draft must not modify its source.
+
+Run a two-week pilot and continue if at least four participants use it in three sessions and choose it over their existing notes. Collect task outcomes and voluntary feedback while allowing tasting notes to remain private. If entry feels burdensome, shorten the form before adding charts.
 
 ## Biggest risk
-A tidy board may make an interpretation look more representative than the underlying notes justify. Keep source diversity, unresolved observations, and original wording visible. The tool organizes evidence; the researcher remains responsible for interpreting it and deciding whether the sample supports a claim.
+Detailed records can imply a controlled experiment even though ingredients, water, vessels, and personal taste vary. Show recorded differences without claiming that one setting caused the preference. Keep inconclusive results easy to record and focus on helping the user repeat a cup they enjoyed.
